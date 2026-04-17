@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f1117">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>EdPEx หมวด 2 — Checklist คณะแพทยศาสตร์ มพ.</title>
+<style>
+:root{--bg:#0f1117;--bg2:#1a1d27;--bg3:#22263a;--bd:rgba(255,255,255,.08);--bd2:rgba(255,255,255,.15);--tx:#e8eaf0;--tx2:#8b90a8;--tx3:#5a5f78;--ac:#6c63ff;--ac2:#4d44cc;--gn:#22c55e;--gn2:rgba(34,197,94,.1);--rd:#ef4444;--rd2:rgba(239,68,68,.1);--am:#f59e0b;--am2:rgba(245,158,11,.1);--bl:#3b82f6;--bl2:rgba(59,130,246,.1);--tl:#14b8a6;--tl2:rgba(20,184,166,.1);--pu:#a855f7;--pu2:rgba(168,85,247,.1);--or:#f97316;--r:10px;--rs:6px}
+*{box-sizing:border-box;margin:0;padding:0}html,body{height:100%;font-family:'Sarabun','Noto Sans Thai',system-ui,sans-serif;background:var(--bg);color:var(--tx);font-size:14px}
+a{color:var(--ac)}a:hover{text-decoration:underline}
+.app{display:grid;grid-template-columns:270px 1fr;height:100vh;overflow:hidden}
+.sb{background:var(--bg2);border-right:1px solid var(--bd);display:flex;flex-direction:column;overflow:hidden}
+.sb-top{padding:14px 13px 10px;border-bottom:1px solid var(--bd);flex-shrink:0}
+.sb-badge{display:inline-block;background:var(--ac);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:3px;letter-spacing:1px;margin-bottom:4px}
+.sb-top h2{font-size:12px;font-weight:600;line-height:1.4}.sb-top p{font-size:10px;color:var(--tx3);margin-top:2px}
+.sb-sc{overflow-y:auto;flex:1;padding:4px 0}.sbs{padding:7px 11px 2px}
+.sbt{font-size:9px;font-weight:700;color:var(--tx3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:3px;padding:0 3px;display:flex;align-items:center;justify-content:space-between}
+.fb{display:flex;align-items:center;gap:6px;padding:5px 7px;border-radius:var(--rs);cursor:pointer;font-size:11px;color:var(--tx2);width:100%;border:none;background:none;text-align:left;transition:all .1s;margin-bottom:1px}
+.fb:hover{background:var(--bg3);color:var(--tx)}.fb.on{background:var(--bg3);color:var(--tx)}
+.fd{width:6px;height:6px;border-radius:50%;flex-shrink:0}.fl{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fn{margin-left:auto;font-size:9px;background:var(--bg);padding:1px 5px;border-radius:8px;color:var(--tx3);flex-shrink:0}.fb.on .fn{background:var(--ac);color:#fff}
+.sb-bot{padding:9px 11px;border-top:1px solid var(--bd);flex-shrink:0}
+.pb{height:4px;background:var(--bg3);border-radius:2px;overflow:hidden;margin:3px 0 2px}.pf{height:100%;background:var(--ac);border-radius:2px;transition:width .4s}
+.pl{display:flex;justify-content:space-between;font-size:9px;color:var(--tx3)}
+.own-srch{background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:4px 7px;border-radius:var(--rs);font-size:10px;font-family:inherit;outline:none;width:100%;margin:3px 0}.own-srch:focus{border-color:var(--ac)}
+/* Owner tags in drawer */
+.own-tag{display:inline-flex;align-items:center;gap:4px;background:var(--bl2);color:var(--bl);border:1px solid rgba(59,130,246,.25);border-radius:4px;font-size:10px;padding:2px 6px;cursor:pointer}
+.own-tag:hover{background:rgba(59,130,246,.25)}
+.own-tag .ot-x{font-size:10px;opacity:.7}
+.own-tag.add{background:var(--bg3);color:var(--tx3);border-color:var(--bd);border-style:dashed}
+/* Owner dropdown item */
+.own-opt{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:var(--rs);cursor:pointer;font-size:11px;color:var(--tx2)}
+.own-opt:hover{background:var(--bg3);color:var(--tx)}
+.own-opt.sel{color:var(--gn)}.own-opt.sel .oo-ck{background:var(--ac);border-color:var(--ac)}
+.oo-ck{width:13px;height:13px;border:1.5px solid var(--bd2);border-radius:3px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.oo-ck.on{background:var(--ac);border-color:var(--ac)}.oo-ck.on::after{content:'';display:block;width:3px;height:6px;border:1.5px solid #fff;border-top:0;border-left:0;transform:rotate(45deg) translateY(-1px)}
+/* Title textarea in drawer */
+.drt{background:transparent;border:none;color:var(--tx);font-size:14px;font-weight:600;font-family:inherit;width:100%;outline:none;padding:2px 4px;border-radius:var(--rs);resize:none}.drt:hover,.drt:focus{background:var(--bg3)}
+.mn{display:flex;flex-direction:column;overflow:hidden}
+.tb{display:flex;align-items:center;gap:7px;padding:9px 15px;border-bottom:1px solid var(--bd);background:var(--bg2);flex-shrink:0;flex-wrap:wrap}
+.tb-t{font-size:13px;font-weight:600;flex:1;min-width:80px}
+.si{position:relative}.si input{background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:5px 8px 5px 26px;border-radius:var(--rs);font-size:11px;width:170px;outline:none;font-family:inherit}.si input:focus{border-color:var(--ac)}
+.si svg{position:absolute;left:7px;top:50%;transform:translateY(-50%);width:10px;height:10px;color:var(--tx3);pointer-events:none}
+.sy{font-size:10px;color:var(--tx3);display:flex;align-items:center;gap:4px}
+.sd{width:5px;height:5px;border-radius:50%;background:var(--gn)}.sd.sy2{background:var(--am);animation:pulse 1s infinite}.sd.er{background:var(--rd)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.btn{display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:var(--rs);font-size:11px;cursor:pointer;border:1px solid var(--bd2);background:var(--bg3);color:var(--tx);font-family:inherit;transition:all .1s;white-space:nowrap}.btn:hover{border-color:var(--ac);color:var(--ac)}
+.bp{background:var(--ac);border-color:var(--ac);color:#fff}.bp:hover{background:var(--ac2);color:#fff;border-color:var(--ac2)}
+.bgn{background:var(--gn2);border-color:rgba(34,197,94,.3);color:var(--gn)}.bgn:hover{background:rgba(34,197,94,.2);color:var(--gn)}
+.ct{padding:12px 15px;overflow-y:auto;flex:1}
+.sr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.sc{background:var(--bg2);border:1px solid var(--bd);border-radius:var(--r);padding:10px;cursor:pointer;transition:border-color .1s}.sc:hover{border-color:var(--bd2)}.sc .sn{font-size:21px;font-weight:700}.sc .sl{font-size:9px;color:var(--tx3);margin-top:1px}
+.sc.bl .sn{color:var(--bl)}.sc.gn .sn{color:var(--gn)}.sc.am .sn{color:var(--am)}.sc.rd .sn{color:var(--rd)}
+.pg{margin-bottom:10px;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.ph{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--bg2);cursor:pointer;user-select:none;border-bottom:1px solid var(--bd)}.ph:hover{background:var(--bg3)}
+.ph-d{width:7px;height:7px;border-radius:50%;flex-shrink:0}.ph-t{font-size:11px;font-weight:600;flex:1}.ph-n{font-size:9px;color:var(--tx3)}.ph-p{font-size:10px;font-weight:700;padding:1px 6px;border-radius:8px}.ph-c{font-size:9px;color:var(--tx3);transition:transform .2s}
+.pg.cls .ph-c{transform:rotate(-90deg)}.pg.cls .piw{display:none}
+.ph-pb{height:2px;background:var(--bg3)}.ph-pf{height:100%;transition:width .4s}
+.it{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .1s}.it:last-child{border-bottom:none}.it:hover{background:var(--bg3)}
+.it.dn{opacity:.5}.it.dn .itt{text-decoration:line-through;color:var(--tx3)}
+.ck{width:16px;height:16px;border:1.5px solid var(--bd2);border-radius:4px;flex-shrink:0;margin-top:2px;display:flex;align-items:center;justify-content:center;transition:all .1s;cursor:pointer}.ck:hover{border-color:var(--ac)}.ck.on{background:var(--ac);border-color:var(--ac)}.ck.on::after{content:'';display:block;width:4px;height:8px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(45deg) translateY(-1px)}
+.ib{flex:1;min-width:0}.ith{display:flex;align-items:flex-start;gap:5px}.itt{font-size:12px;line-height:1.5;flex:1}
+.ias{display:flex;gap:2px;opacity:0;transition:opacity .1s;flex-shrink:0}.it:hover .ias{opacity:1}
+.ia{width:20px;height:20px;border-radius:3px;border:1px solid var(--bd);background:var(--bg3);color:var(--tx3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .1s}.ia:hover{border-color:var(--ac);color:var(--ac)}.ia.dl:hover{border-color:var(--rd);color:var(--rd)}
+.itg{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.tg{font-size:9px;padding:1px 5px;border-radius:3px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.tw{background:var(--tl2);color:var(--tl);border-color:rgba(20,184,166,.2)}.tq{background:var(--bl2);color:var(--bl);border-color:rgba(59,130,246,.2)}.ta{background:var(--gn2);color:var(--gn);border-color:rgba(34,197,94,.2)}.ts{background:var(--pu2);color:var(--pu);border-color:rgba(168,85,247,.2)}.to{background:var(--bg3);color:var(--tx3);border-color:var(--bd)}.tu{background:var(--rd2);color:var(--rd);border-color:rgba(239,68,68,.2)}.tm{background:var(--am2);color:var(--am);border-color:rgba(245,158,11,.2)}
+.it-pg{margin-top:4px;display:flex;align-items:center;gap:5px;font-size:10px;color:var(--tx3)}.ipb{flex:1;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden}.ipf{height:100%;background:var(--ac);border-radius:2px}
+.itn{margin-top:3px;font-size:10px;color:var(--tx3);background:var(--bg3);border-left:2px solid var(--ac);padding:2px 6px;border-radius:0 3px 3px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dov{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;opacity:0;transition:opacity .25s;pointer-events:none}.dov.sh{opacity:1;pointer-events:all}
+.dr{position:fixed;top:0;right:0;width:660px;max-width:100vw;height:100vh;background:var(--bg2);border-left:1px solid var(--bd2);z-index:51;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}.dr.sh{transform:translateX(0)}
+.dr-h{display:flex;align-items:flex-start;gap:9px;padding:13px 15px;border-bottom:1px solid var(--bd);flex-shrink:0}.dr-hb{flex:1;min-width:0}
+.drt{background:transparent;border:none;color:var(--tx);font-size:14px;font-weight:600;font-family:inherit;width:100%;outline:none;padding:2px 4px;border-radius:var(--rs)}.drt:hover,.drt:focus{background:var(--bg3)}
+.dr-b{overflow-y:auto;flex:1;padding:13px 15px;display:flex;flex-direction:column;gap:11px}
+.drs{background:var(--bg3);border-radius:var(--r);padding:10px 12px}.drst{font-size:9px;font-weight:700;color:var(--tx3);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.drg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.drf{display:flex;flex-direction:column;gap:3px}.drf.full{grid-column:1/-1}
+.drl{font-size:9px;color:var(--tx3);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.dri,.drt2,.drs2{background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:6px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none;transition:border-color .1s;width:100%}.dri:focus,.drt2:focus,.drs2:focus{border-color:var(--ac)}.drt2{resize:vertical;min-height:60px;line-height:1.6}
+.pr{display:flex;align-items:center;gap:7px}.pr input[type=range]{flex:1;accent-color:var(--ac)}.pv{font-size:12px;font-weight:600;color:var(--ac);min-width:34px;text-align:right}
+.dc{display:flex;gap:12px;flex-wrap:wrap}.cl{display:flex;align-items:center;gap:5px;font-size:11px;cursor:pointer}.cl input[type=checkbox]{width:13px;height:13px;accent-color:var(--ac);cursor:pointer}
+.dr-f{padding:10px 15px;border-top:1px solid var(--bd);display:flex;gap:7px;flex-shrink:0;background:var(--bg2)}.dr-fl{flex:1}
+.igl{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:7px}.ith2{position:relative;width:70px;height:70px;border-radius:var(--rs);overflow:hidden;border:1px solid var(--bd)}.ith2 img{width:100%;height:100%;object-fit:cover}
+.idl{position:absolute;top:2px;right:2px;width:14px;height:14px;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .1s}.ith2:hover .idl{opacity:1}
+.uz{border:1px dashed var(--bd2);border-radius:var(--rs);padding:8px;text-align:center;cursor:pointer;font-size:10px;color:var(--tx3);transition:border-color .1s}.uz:hover{border-color:var(--ac);color:var(--ac)}.uz input{display:none}
+.al{display:flex;flex-direction:column;gap:5px;margin-bottom:7px}.ai{display:flex;align-items:center;gap:7px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rs);padding:5px 8px}.ai-n{flex:1;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ai-n a{color:var(--tx)}.adl{cursor:pointer;color:var(--tx3);font-size:10px;transition:color .1s}.adl:hover{color:var(--rd)}
+.da{display:flex;gap:5px;align-items:center;margin-top:5px}.da input{background:var(--bg2);border:1px solid var(--bd);color:var(--tx);padding:5px 7px;border-radius:var(--rs);font-size:10px;font-family:inherit;outline:none}.da input:focus{border-color:var(--ac)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.mb{background:var(--bg2);border:1px solid var(--bd2);border-radius:var(--r);width:100%;max-width:500px;max-height:90vh;overflow-y:auto}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:11px 15px;border-bottom:1px solid var(--bd)}.mh h3{font-size:13px;font-weight:600}
+.md{padding:13px 15px;display:flex;flex-direction:column;gap:10px}.mf{padding:10px 15px;border-top:1px solid var(--bd);display:flex;justify-content:flex-end;gap:7px}
+.fg{display:flex;flex-direction:column;gap:3px}.fg label{font-size:9px;color:var(--tx3);font-weight:600;letter-spacing:.4px;text-transform:uppercase}
+.fg input,.fg textarea,.fg select{background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:6px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none;transition:border-color .1s;width:100%}.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--ac)}.fg textarea{resize:vertical;min-height:50px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.own-list{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;max-height:200px;overflow-y:auto}
+.own-it{display:flex;align-items:center;gap:7px;background:var(--bg3);border:1px solid var(--bd);border-radius:var(--rs);padding:5px 9px}.own-it-n{flex:1;font-size:11px}.own-del{cursor:pointer;color:var(--tx3);font-size:11px;transition:color .1s}.own-del:hover{color:var(--rd)}
+.own-add{display:flex;gap:6px}.own-add input{flex:1;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:6px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none}.own-add input:focus{border-color:var(--ac)}
+.tos{position:fixed;bottom:18px;right:18px;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);padding:8px 12px;border-radius:var(--rs);font-size:11px;z-index:200;display:flex;align-items:center;gap:6px;transform:translateY(20px);opacity:0;transition:all .25s;pointer-events:none;max-width:320px}
+.tos.sh{transform:translateY(0);opacity:1}.tos.ok .ti{color:var(--gn)}.tos.er .ti{color:var(--rd)}.tos.if .ti{color:var(--bl)}
+/* GAS setup modal */
+.gas-note{background:var(--bg3);border-radius:var(--rs);padding:10px 12px;font-size:11px;line-height:1.8;color:var(--tx2)}
+.gas-note strong{color:var(--tl)}.gas-note code{background:var(--bg2);padding:1px 5px;border-radius:3px;font-size:10px}
+.gas-st{font-size:11px;padding:7px 10px;border-radius:var(--rs);margin-top:6px;display:none}
+.gas-st.ok{background:var(--gn2);color:var(--gn);border:1px solid rgba(34,197,94,.3);display:block}
+.gas-st.er{background:var(--rd2);color:var(--rd);border:1px solid rgba(239,68,68,.3);display:block}
+@media print{.sb,.tb,.ias,.dr,.dov,.tos,.btn,.ia{display:none!important}.app{display:block}.mn{display:block}.ct{padding:0;overflow:visible;height:auto}.pg{break-inside:avoid;border:1px solid #ccc;margin-bottom:8px}.ph{background:#f5f5f5!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#000;font-size:10px}.it{border-bottom:1px solid #eee}.tg{background:#f0f0f0!important;color:#333!important;border-color:#ccc!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sr{display:none}}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--bg3);border-radius:2px}
+/* Month multiselect */
+.mo-tags{display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rs);min-height:32px;cursor:pointer}
+.mo-tag{display:inline-flex;align-items:center;gap:3px;background:var(--tl2);color:var(--tl);border:1px solid rgba(20,184,166,.25);border-radius:4px;font-size:10px;padding:2px 6px}
+.mo-tag .mx{opacity:.7}.mo-tag.ph{color:var(--tx3);background:var(--bg3);border-color:var(--bd);border-style:dashed}
+.mo-drop{display:none;background:var(--bg2);border:1px solid var(--bd2);border-radius:var(--rs);padding:8px;margin-top:3px;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.mo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.mo-opt{padding:5px 4px;border-radius:var(--rs);cursor:pointer;font-size:10px;text-align:center;border:1px solid var(--bd);background:var(--bg3);color:var(--tx2);transition:all .1s}
+.mo-opt:hover{border-color:var(--tl);color:var(--tl)}
+.mo-opt.sel{background:var(--tl2);color:var(--tl);border-color:rgba(20,184,166,.4);font-weight:600}
+/* Item selection bar */
+.it-sel{width:14px;height:14px;border:1.5px solid var(--bd2);border-radius:3px;flex-shrink:0;margin-top:3px;cursor:pointer;accent-color:var(--ac);display:none}
+.sel-mode .it-sel{display:block}
+.sel-bar{display:none;position:fixed;bottom:0;left:270px;right:0;background:var(--bg2);border-top:2px solid var(--ac);padding:10px 16px;z-index:30;align-items:center;gap:10px}
+.sel-bar.sh{display:flex}
+.sel-ct{font-size:13px;font-weight:700;color:var(--ac)}
+.sel-info{font-size:11px;color:var(--tx3);flex:1}
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — iPad & Mobile
+   ═══════════════════════════════════════════════════════ */
+
+/* Hamburger button (hidden on desktop) */
+.ham{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--bg3);color:var(--tx);cursor:pointer;flex-shrink:0;font-size:16px}
+
+/* Sidebar overlay (mobile) */
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:39}
+.sb-overlay.sh{display:block}
+
+/* FAB — เพิ่มกิจกรรม (mobile) */
+.fab{display:none;position:fixed;bottom:76px;right:16px;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;border:none;font-size:24px;cursor:pointer;z-index:35;box-shadow:0 4px 16px rgba(108,99,255,.5);align-items:center;justify-content:center}
+
+/* Bottom nav (mobile) */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--bd);z-index:34;flex-direction:row;height:60px}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:none;color:var(--tx3);cursor:pointer;font-size:8px;font-family:inherit;padding:6px 2px;transition:color .15s}
+.bnav-btn.on{color:var(--ac)}
+.bnav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Make items more touch-friendly on mobile */
+@media (max-width: 900px) {
+  /* Layout shift: sidebar becomes overlay drawer */
+  .app{grid-template-columns:1fr;position:relative}
+  .sb{
+    position:fixed;top:0;left:0;bottom:0;width:290px;z-index:40;
+    transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+    box-shadow:4px 0 20px rgba(0,0,0,.4)
+  }
+  .sb.open{transform:translateX(0)}
+  .ham{display:flex}
+  .fab{display:flex}
+  .bnav{display:flex}
+
+  /* Toolbar adjustments */
+  .tb{padding:8px 12px;gap:6px}
+  .tb-t{font-size:12px}
+  .sy{display:none}
+  /* Hide desktop-only buttons on mobile, keep key ones */
+  .tb .btn.hide-mob{display:none}
+
+  /* Content padding from bottom nav */
+  .ct{padding-bottom:72px}
+
+  /* Sel-bar above bottom nav */
+  .sel-bar{left:0;bottom:60px}
+
+  /* Drawer full-width on mobile */
+  .dr{width:100vw;border-left:none}
+
+  /* Stats grid: 2 cols on small */
+  .sr{grid-template-columns:repeat(2,1fr)}
+
+  /* Items: bigger tap targets */
+  .it{padding:10px 12px}
+  .ck{width:20px;height:20px;border-radius:5px}
+  .ck.on::after{width:5px;height:10px}
+  .itt{font-size:13px}
+  .ias{opacity:1} /* always show action icons on touch */
+  .ia{width:28px;height:28px;font-size:13px}
+
+  /* Group headers bigger */
+  .ph{padding:10px 12px}
+  .ph-t{font-size:12px}
+
+  /* Search full width */
+  .si input{width:140px}
+
+  /* Toast above bottom nav */
+  .tos{bottom:70px;right:12px;left:12px;max-width:none}
+}
+
+@media (max-width: 520px) {
+  .si input{width:110px}
+  .tb-t{display:none}
+  .sr{grid-template-columns:repeat(2,1fr)}
+  .drg{grid-template-columns:1fr}
+  .drf.full{grid-column:1}
+  /* Drawer header bigger */
+  .drt{font-size:15px}
+  /* Checkboxes even bigger */
+  .ck{width:22px;height:22px}
+}
+
+/* iPad landscape (769–1024) — show sidebar but narrower, keep toolbar */
+@media (min-width:769px) and (max-width:1024px){
+  .app{grid-template-columns:240px 1fr}
+  .dr{width:520px}
+  .sr{grid-template-columns:repeat(4,1fr)}
+  .it{padding:9px 11px}
+  .ck{width:18px;height:18px}
+}
+
+
+/* Safe area (iPhone notch / home indicator) */
+@supports (padding-bottom: env(safe-area-inset-bottom)){
+  .bnav{padding-bottom:env(safe-area-inset-bottom)}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+
+@media(max-width:900px){#sb-close-btn{display:block!important}}
+
+</style>
+</head>
+<body>
+<div class="sb-overlay" id="sb-ov" onclick="closeSb()"></div>
+<div class="app">
+<aside class="sb" id="sb">
+  <div class="sb-top" style="display:flex;align-items:flex-start;gap:8px">
+  <div style="flex:1"><div class="sb-badge">EDPEX หมวด 2</div><h2>Checklist กลยุทธ์<br>คณะแพทยศาสตร์</h2><p>มหาวิทยาลัยพะเยา 2568–2572</p></div>
+  <button onclick="closeSb()" style="display:none;background:none;border:1px solid var(--bd);color:var(--tx3);border-radius:var(--rs);padding:3px 8px;font-size:11px;cursor:pointer;flex-shrink:0;margin-top:2px" id="sb-close-btn">✕</button>
+</div>
+  <div class="sb-sc">
+    <div class="sbs"><div class="sbt">สถานะ</div>
+      <button class="fb on" onclick="sf('st','all')"><span class="fd" style="background:var(--ac)"></span><span class="fl">ทั้งหมด</span><span class="fn" id="na">0</span></button>
+      <button class="fb" onclick="sf('st','todo')"><span class="fd" style="background:var(--am)"></span><span class="fl">ยังไม่ได้ทำ</span><span class="fn" id="nt">0</span></button>
+      <button class="fb" onclick="sf('st','done')"><span class="fd" style="background:var(--gn)"></span><span class="fl">ทำแล้ว</span><span class="fn" id="nd">0</span></button>
+      <button class="fb" onclick="sf('st','urgent')"><span class="fd" style="background:var(--rd)"></span><span class="fl">สำคัญ-เร่งด่วน</span><span class="fn" id="nu">0</span></button>
+      <button class="fb" onclick="sf('st','normal')"><span class="fd" style="background:var(--tx3)"></span><span class="fl">กิจกรรมทั่วไป</span><span class="fn" id="nn">0</span></button>
+    </div>
+
+    <div class="sbs"><div class="sbt">หัวข้อหมวด 2</div>
+      <button class="fb on" onclick="sf('s2','all')"><span class="fd" style="background:var(--pu)"></span><span class="fl">ทุกหัวข้อ</span></button>
+      <div id="s2-f"></div>
+    </div>
+    <div class="sbs"><div class="sbt">เชื่อมโยงหมวดอื่น</div>
+      <button class="fb on" onclick="sf('mv','all')"><span class="fd" style="background:var(--tl)"></span><span class="fl">ทุกหมวด</span></button>
+      <button class="fb" onclick="sf('mv','1')"><span class="fd" style="background:var(--or)"></span><span class="fl">หมวด 1</span><span class="fn" id="m1">0</span></button>
+      <button class="fb" onclick="sf('mv','3')"><span class="fd" style="background:#ec4899"></span><span class="fl">หมวด 3</span><span class="fn" id="m3">0</span></button>
+      <button class="fb" onclick="sf('mv','4')"><span class="fd" style="background:var(--bl)"></span><span class="fl">หมวด 4</span><span class="fn" id="m4">0</span></button>
+      <button class="fb" onclick="sf('mv','5')"><span class="fd" style="background:var(--gn)"></span><span class="fl">หมวด 5</span><span class="fn" id="m5">0</span></button>
+      <button class="fb" onclick="sf('mv','6')"><span class="fd" style="background:var(--pu)"></span><span class="fl">หมวด 6</span><span class="fn" id="m6">0</span></button>
+      <button class="fb" onclick="sf('mv','7')"><span class="fd" style="background:var(--am)"></span><span class="fl">หมวด 7</span><span class="fn" id="m7">0</span></button>
+    </div>
+    <div class="sbs">
+      <div class="sbt"><span>ผู้รับผิดชอบ</span><button onclick="openOwnMo()" style="font-size:9px;padding:1px 6px;border:1px solid var(--bd);border-radius:3px;background:none;color:var(--tx3);cursor:pointer">⚙</button></div>
+      <input class="own-srch" id="own-srch" type="text" placeholder="ค้นหาผู้รับผิดชอบ..." oninput="sfOwn(this.value)">
+      <button class="fb on" onclick="sf('ow','all')"><span class="fd" style="background:var(--tl)"></span><span class="fl">ทุกคน</span></button>
+      <div id="ow-f"></div>
+    </div>
+    <div class="sbs">
+      <div class="sbt">เดือนที่เริ่มกิจกรรม</div>
+      <button class="fb on" onclick="sf('mo','all')"><span class="fd" style="background:var(--tl)"></span><span class="fl">ทุกเดือน / ทั้งหมด</span></button>
+      <div id="mo-f"></div>
+    </div>
+  </div>
+  <div class="sb-bot"><div style="font-size:9px;color:var(--tx3)">ความคืบหน้าโดยรวม</div><div class="pb"><div class="pf" id="ovp" style="width:0%"></div></div><div class="pl"><span id="ovl">0/0</span><span id="ovpc">0%</span></div></div>
+</aside>
+<main class="mn">
+  <div class="tb">
+    <button class="ham" onclick="toggleSb()" title="เมนู Filter">☰</button>
+    <span class="tb-t" id="tbt">กำลังโหลด...</span>
+    <div class="si"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6.5" cy="6.5" r="4"/><line x1="10" y1="10" x2="14" y2="14"/></svg><input type="text" placeholder="ค้นหา... (Ctrl+K)" id="qi" oninput="render()"></div>
+    <div class="sy"><span class="sd" id="sdot"></span><span id="slb">-</span></div>
+    <button class="btn bgn" onclick="syncNow()" class="btn bgn hide-mob">↑ Sync Sheet</button>
+    <button class="btn bp" onclick="openAdd()">+ เพิ่ม</button>
+    <button class="btn" onclick="toggleSelMode()" id="sel-mode-btn" class="btn hide-mob" style="color:var(--pu);border-color:rgba(168,85,247,.3)">☑ เลือก/Export</button>
+    <button class="btn" onclick="openPdfMo()" class="btn hide-mob">🖨 PDF Preview</button>
+    <button class="btn" onclick="openGasMo()" class="btn hide-mob" style="color:var(--tl);border-color:rgba(20,184,166,.3)">🔗 GAS URL</button>
+    <button class="btn" onclick="resetDefault()" class="btn hide-mob" style="color:var(--am);border-color:rgba(245,158,11,.3);font-size:10px">↺ Reset</button>
+  </div>
+  <div class="ct"><div class="sr" id="sr"></div><div id="ls"></div></div>
+</main>
+</div>
+
+<!-- DRAWER -->
+<div class="dov" id="dov" onclick="closeDr()"></div>
+<div class="dr" id="dr">
+  <div class="dr-h">
+    <div class="dr-hb">
+      <textarea class="drt" id="dr-title" rows="2" placeholder="ชื่อกิจกรรม (แก้ไขได้โดยตรง)..." oninput="drs()" style="line-height:1.4;resize:none;overflow:hidden"></textarea>
+      <div style="display:flex;gap:4px;margin-top:5px;flex-wrap:wrap" id="dr-tags"></div>
+    </div>
+    <button class="ia" onclick="closeDr()">✕</button>
+  </div>
+  <div class="dr-b">
+
+    <!-- Basic Info -->
+    <div class="drs"><div class="drst">ข้อมูลพื้นฐาน</div>
+      <div class="drg">
+        <div class="drf full">
+          <div class="drl">เดือนที่เริ่มกิจกรรม (เปลี่ยนแล้วจะเรียงใหม่อัตโนมัติ)</div>
+          <select class="drs2" id="dr-sm" onchange="drSmChange(this.value)">
+            <option value="-1">— ต่อเนื่อง / ระยะยาว —</option>
+            <option value="0">ม.ค. — มกราคม</option>
+            <option value="1">ก.พ. — กุมภาพันธ์</option>
+            <option value="2">มี.ค. — มีนาคม</option>
+            <option value="3">เม.ย. — เมษายน</option>
+            <option value="4">พ.ค. — พฤษภาคม</option>
+            <option value="5">มิ.ย. — มิถุนายน</option>
+            <option value="6">ก.ค. — กรกฎาคม</option>
+            <option value="7">ส.ค. — สิงหาคม</option>
+            <option value="8">ก.ย. — กันยายน</option>
+            <option value="9">ต.ค. — ตุลาคม</option>
+            <option value="10">พ.ย. — พฤศจิกายน</option>
+            <option value="11">ธ.ค. — ธันวาคม</option>
+          </select>
+        </div>
+        <div class="drf full">
+          <div class="drl" style="display:flex;align-items:center;justify-content:space-between">
+            <span>ผู้รับผิดชอบหลัก (เลือกได้หลายคน)</span>
+            <button onclick="toggleOwnDrop()" style="font-size:9px;padding:1px 7px;border:1px solid var(--ac);border-radius:3px;background:var(--ac);color:#fff;cursor:pointer">▾ เลือก</button>
+          </div>
+          <div id="dr-own-tags" style="display:flex;flex-wrap:wrap;gap:4px;min-height:28px;padding:4px;background:var(--bg2);border:1px solid var(--bd);border-radius:var(--rs);margin-top:4px;cursor:pointer" onclick="toggleOwnDrop()"></div>
+          <div id="dr-own-drop" style="display:none;background:var(--bg2);border:1px solid var(--bd2);border-radius:var(--rs);padding:8px;max-height:200px;overflow-y:auto;margin-top:2px;box-shadow:0 4px 20px rgba(0,0,0,.4)">
+            <input type="text" id="dr-own-search" placeholder="🔍 ค้นหาชื่อ..." oninput="filterOwnDrop(this.value)" onclick="event.stopPropagation()"
+              style="width:100%;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:5px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none;margin-bottom:6px">
+            <div id="dr-own-list"></div>
+            <div style="margin-top:7px;padding-top:7px;border-top:1px solid var(--bd);display:flex;gap:5px">
+              <input type="text" id="dr-own-new" placeholder="พิมพ์ชื่อใหม่แล้วกด +" onclick="event.stopPropagation()" style="flex:1;background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:5px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none">
+              <button onclick="addOwnFromDrop();event.stopPropagation()" class="btn bp" style="font-size:10px;padding:4px 9px">+ เพิ่ม</button>
+            </div>
+          </div>
+        </div>
+        <div class="drf"><div class="drl">ทำปีละกี่ครั้ง</div><input class="dri" id="dr-freq" oninput="drs()"></div>
+
+        <div class="drf full">
+          <div class="drl" style="display:flex;align-items:center;justify-content:space-between">
+            <span>เดือนที่จัดกิจกรรม (เลือกได้หลายเดือน)</span>
+            <button onclick="toggleMoDrop()" style="font-size:9px;padding:1px 7px;border:1px solid var(--tl);border-radius:3px;background:var(--tl2);color:var(--tl);cursor:pointer">▾ เลือก</button>
+          </div>
+          <div class="mo-tags" id="dr-mo-tags" onclick="toggleMoDrop()"></div>
+          <div class="mo-drop" id="dr-mo-drop" onclick="event.stopPropagation()">
+            <div class="mo-grid" id="dr-mo-grid"></div>
+            <div style="margin-top:7px;display:flex;gap:6px">
+              <button onclick="moSelAll()" class="btn" style="font-size:10px;padding:3px 8px">เลือกทั้งหมด</button>
+              <button onclick="moSelNone()" class="btn" style="font-size:10px;padding:3px 8px">ล้าง</button>
+              <button onclick="toggleMoDrop()" class="btn bp" style="font-size:10px;padding:3px 8px">✓ ตกลง</button>
+            </div>
+          </div>
+        </div>
+        <div class="drf full"><div class="drl">วิธีดำเนินการ (How-to)</div><textarea class="drt2" id="dr-how" rows="4" oninput="drs()"></textarea></div>
+        <div class="drf full"><div class="drl">ผลลัพธ์ที่ควรได้รับ (Expected Output)</div><textarea class="drt2" id="dr-out" rows="2" oninput="drs()"></textarea></div>
+      </div>
+    </div>
+
+    <!-- Progress & Results -->
+    <div class="drs"><div class="drst">ความคืบหน้าและผลการดำเนินงาน</div>
+      <div class="pr" style="margin-bottom:7px">
+        <input type="range" min="0" max="100" step="5" id="dr-prog" oninput="document.getElementById('dr-pv').textContent=this.value+'%';drs()">
+        <span class="pv" id="dr-pv">0%</span>
+      </div>
+      <div class="drf full" style="margin-bottom:8px"><div class="drl">บันทึกความคืบหน้า / สิ่งที่ทำไปแล้ว / ปัญหาที่พบ</div><textarea class="drt2" id="dr-note" rows="3" oninput="drs()"></textarea></div>
+      <div class="drf full" style="margin-bottom:8px"><div class="drl">ผลการดำเนินงาน (Actual Result)</div><textarea class="drt2" id="dr-result" rows="3" placeholder="ผลที่ได้รับจริง เปรียบเทียบกับ Output ที่คาดหวัง..." oninput="drs()"></textarea></div>
+      <div class="drf full"><div class="drl">ผลการทบทวน (Review / Lesson Learned)</div><textarea class="drt2" id="dr-review" rows="3" placeholder="สิ่งที่เรียนรู้ ข้อเสนอแนะ แนวทางปรับปรุงในรอบถัดไป..." oninput="drs()"></textarea></div>
+    </div>
+
+    <!-- EdPEx links -->
+    <div class="drs"><div class="drst">การเชื่อมโยงเกณฑ์ EdPEx หมวด 2</div>
+      <div class="drg">
+        <div class="drf"><div class="drl">หัวข้อหมวด 2 ที่ตอบ</div><input class="dri" id="dr-what" oninput="drs()"></div>
+        <div class="drf"><div class="drl">มิติ ADLI ที่ตอบ</div><input class="dri" id="dr-adli" placeholder="เช่น A, D, L, I" oninput="drs()"></div>
+        <div class="drf full"><div class="drl">เชื่อมโยงกับหมวดอื่น</div><input class="dri" id="dr-oth" oninput="drs()"></div>
+        <div class="drf full"><div class="drl">รายละเอียดการบูรณาการ (Integration)</div><textarea class="drt2" id="dr-intg" rows="3" oninput="drs()"></textarea></div>
+        <div class="drf full"><div class="drl">เป้าหมาย / Output สำคัญ</div><textarea class="drt2" id="dr-ans" rows="2" oninput="drs()"></textarea></div>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="drs"><div class="drst">สถานะ</div>
+      <div class="dc">
+        <label class="cl"><input type="checkbox" id="dr-dn" onchange="drs()"><span>ทำแล้ว (Done)</span></label>
+        <label class="cl"><input type="checkbox" id="dr-ug" onchange="drs()"><span>สำคัญ-เร่งด่วน</span></label>
+      </div>
+    </div>
+
+    <!-- Images -->
+    <div class="drs"><div class="drst">รูปภาพ</div><div class="igl" id="dr-imgs"></div>
+      <label class="uz"><input type="file" accept="image/*" multiple onchange="upImg(event)">📷 คลิกหรือลากรูปมาวาง</label>
+    </div>
+
+    <!-- Docs -->
+    <div class="drs"><div class="drst">เอกสารแนบ (Link)</div>
+      <div class="al" id="dr-docs"></div>
+      <div class="da">
+        <input type="text" id="dn-i" placeholder="ชื่อเอกสาร..." style="flex:1">
+        <input type="text" id="du-i" placeholder="URL เอกสาร..." style="flex:2">
+        <button class="btn bp" style="font-size:10px;padding:4px 9px" onclick="addDoc()">+ เพิ่ม</button>
+      </div>
+    </div>
+
+  </div>
+  <div class="dr-f">
+    <div class="dr-fl"><button class="btn" style="border-color:rgba(239,68,68,.3);color:var(--rd)" onclick="drDel()">🗑 ลบ</button></div>
+    <button class="btn" onclick="closeDr()">ปิด</button>
+    <button class="btn bp" onclick="drs();showT('ok','บันทึกแล้ว')">💾 บันทึก</button>
+  </div>
+</div>
+
+<!-- ADD -->
+<div class="mo" id="amo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mb" onclick="event.stopPropagation()">
+    <div class="mh"><h3>เพิ่มกิจกรรมใหม่</h3><button class="ia" onclick="document.getElementById('amo').style.display='none'">✕</button></div>
+    <div class="md">
+      <div class="fg"><label>ชื่อกิจกรรม *</label><textarea id="a-t" rows="2" placeholder="ชื่อกิจกรรม..."></textarea></div>
+      <div class="fg"><label>เดือนที่เริ่มกิจกรรม</label><select id="a-sm" style="background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:6px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none;width:100%">
+        <option value="-1">— ต่อเนื่อง / ระยะยาว —</option>
+        <option value="0">ม.ค. — มกราคม</option>
+        <option value="1">ก.พ. — กุมภาพันธ์</option>
+        <option value="2">มี.ค. — มีนาคม</option>
+        <option value="3">เม.ย. — เมษายน</option>
+        <option value="4">พ.ค. — พฤษภาคม</option>
+        <option value="5">มิ.ย. — มิถุนายน</option>
+        <option value="6">ก.ค. — กรกฎาคม</option>
+        <option value="7">ส.ค. — สิงหาคม</option>
+        <option value="8">ก.ย. — กันยายน</option>
+        <option value="9">ต.ค. — ตุลาคม</option>
+        <option value="10">พ.ย. — พฤศจิกายน</option>
+        <option value="11">ธ.ค. — ธันวาคม</option>
+      </select></div>
+      <div class="fr"><div class="fg"><label>ผู้รับผิดชอบ</label><input id="a-o"></div><div class="fg"><label>ปีละกี่ครั้ง</label><input id="a-fr"></div></div>
+      <div class="fg"><label>หัวข้อหมวด 2</label><input id="a-wh" placeholder="เช่น 2.1ก(1)"></div>
+      <div class="fg"><label>เชื่อมโยงหมวดอื่น</label><input id="a-ot"></div>
+      <div class="fg"><label>Output ที่ได้</label><input id="a-an"></div>
+      <div style="display:flex;gap:12px"><label class="cl"><input type="checkbox" id="a-ug"><span>สำคัญ-เร่งด่วน</span></label><label class="cl"><input type="checkbox" id="a-dn"><span>ทำแล้ว</span></label></div>
+    </div>
+    <div class="mf"><button class="btn" onclick="document.getElementById('amo').style.display='none'">ยกเลิก</button><button class="btn bp" onclick="saveAdd()">+ เพิ่มกิจกรรม</button></div>
+  </div>
+</div>
+
+<!-- OWNER SETTINGS -->
+<div class="mo" id="ows-mo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mb" onclick="event.stopPropagation()" style="max-width:420px">
+    <div class="mh"><h3>⚙ ตั้งค่าตัวกรองผู้รับผิดชอบ</h3><button class="ia" onclick="document.getElementById('ows-mo').style.display='none'">✕</button></div>
+    <div class="md">
+      <div class="own-list" id="ows-list"></div>
+      <div class="own-add"><input type="text" id="ows-inp" placeholder="เพิ่มชื่อผู้รับผิดชอบ..."><button class="btn bp" onclick="addOwner()">+ เพิ่ม</button></div>
+      <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)"><button class="btn" style="font-size:10px" onclick="autoOwners()">🔍 ดึงอัตโนมัติจากข้อมูล</button></div>
+    </div>
+    <div class="mf"><button class="btn" onclick="document.getElementById('ows-mo').style.display='none'">ปิด</button></div>
+  </div>
+</div>
+
+<!-- GAS URL SETUP -->
+<div class="mo" id="gas-mo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mb" onclick="event.stopPropagation()" style="max-width:580px">
+    <div class="mh"><h3>🔗 ตั้งค่า Google Apps Script URL</h3><button class="ia" onclick="document.getElementById('gas-mo').style.display='none'">✕</button></div>
+    <div class="md">
+      <div class="gas-note">
+        <strong>ขั้นตอน Deploy Apps Script ใหม่ (EdPEx_AppScript_v2.js):</strong><br>
+        1. เปิด <a href="https://script.google.com" target="_blank">script.google.com</a> → New project<br>
+        2. วาง code จากไฟล์ <code>EdPEx_AppScript_v2.js</code> ที่ download ไว้<br>
+        3. กด <strong>Deploy → New Deployment → Web App</strong><br>
+        4. Execute as: <strong>Me</strong> | Who has access: <strong>Anyone</strong><br>
+        5. Copy URL ด้านล่างมาวางที่นี่
+      </div>
+      <div class="fg"><label>Apps Script Web App URL ปัจจุบัน</label><input id="gas-cur" readonly style="background:var(--bg3);opacity:.7;font-size:10px"></div>
+      <div class="fg"><label>URL ใหม่ (วางที่นี่)</label><input id="gas-new" type="text" placeholder="https://script.google.com/macros/s/AKfycb.../exec"></div>
+      <div id="gas-st" class="gas-st"></div>
+    </div>
+    <div class="mf"><button class="btn" onclick="document.getElementById('gas-mo').style.display='none'">ยกเลิก</button><button class="btn bgn" onclick="testGAS()">🧪 ทดสอบ</button><button class="btn bp" onclick="saveGAS()">💾 บันทึก URL</button></div>
+  </div>
+</div>
+
+<!-- PDF PREVIEW MODAL -->
+<div class="mo" id="pdf-mo" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="mb" onclick="event.stopPropagation()" style="max-width:720px;max-height:90vh;display:flex;flex-direction:column">
+    <div class="mh">
+      <h3>🖨 Preview ก่อนพิมพ์</h3>
+      <div style="display:flex;gap:7px;align-items:center">
+        <select id="pdf-filter" onchange="renderPdfPreview()" style="background:var(--bg3);border:1px solid var(--bd);color:var(--tx);padding:4px 8px;border-radius:var(--rs);font-size:11px;font-family:inherit;outline:none">
+          <option value="selected">กิจกรรมที่เลือก (☑)</option>
+          <option value="current_filter">ตาม Filter ปัจจุบัน</option>
+          <option value="all">ทุกกิจกรรม</option>
+          <option value="todo">ยังไม่ได้ทำ</option>
+          <option value="done">ทำแล้ว</option>
+          <option value="urgent">สำคัญ-เร่งด่วน</option>
+          <option value="has_result">มีผลดำเนินงาน</option>
+          <option value="has_review">มีผลทบทวน</option>
+        </select>
+        <button class="btn bp" onclick="doPrintNow()">🖨 พิมพ์</button>
+        <button class="ia" onclick="document.getElementById('pdf-mo').style.display='none'">✕</button>
+      </div>
+    </div>
+    <div id="pdf-preview-body" style="overflow-y:auto;flex:1;padding:16px 18px;background:#fff;color:#111;font-size:11px;line-height:1.6"></div>
+  </div>
+</div>
+
+<!-- SELECTION BAR -->
+<div class="sel-bar" id="sel-bar">
+  <span class="sel-ct" id="sel-ct">0 รายการ</span>
+  <span class="sel-info">เลือกกิจกรรมที่ต้องการแล้วกด Export หรือ Print</span>
+  <button class="btn" onclick="selAll()">เลือกทั้งหมด</button>
+  <button class="btn" onclick="selNone()">ยกเลิกทั้งหมด</button>
+  <button class="btn bp" onclick="exportSelected()">🖨 Print ที่เลือก</button>
+  <button class="btn bgn" onclick="exportSelectedJSON()">⬇ Export JSON</button>
+  <button class="btn" onclick="toggleSelMode()" style="color:var(--rd);border-color:rgba(239,68,68,.3)">✕ ยกเลิก</button>
+</div>
+
+<div class="tos" id="tos"><span class="ti" id="ti">✓</span><span id="tm"></span></div>
+<script>
+// ── CRITICAL FIX: D is populated SYNCHRONOUSLY before anything else ──
+// This is the root cause of "no items" bug in Explorer
+
+const LS = 'epx5'; // v7: responsive // v6: sm-based grouping // new key each version to avoid stale cache
+const GAS = 'https://script.google.com/macros/s/AKfycbyFp0U0_3UHwUeUrjJCFnXbic9xLs4eqApD2yPBb2SRRxwr-cdWXWvhWNMMdzxNrFjh/exec';
+const MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const MONTHS_FULL = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+
+const PH = [
+  {id:'0',t:'ก่อนเปิดปีงบประมาณ — ทุกแผนต้องเสร็จก่อน 30 ก.ย.',sh:'ก่อนเปิดปี (→30ก.ย.)',c:'#14b8a6',n:'เสร็จก่อน 30 ก.ย.'},
+  {id:'1',t:'1 ต.ค.+ ดำเนินการตามแผน (Q1 ต.ค.–ธ.ค.)',sh:'Q1 ดำเนินการ ต.ค.–ธ.ค.',c:'#a855f7',n:'ดำเนินการตามแผน'},
+  {id:'2',t:'Q2 — ม.ค.–มี.ค. ดำเนินการตามแผน',sh:'Q2 ดำเนินการ ม.ค.–มี.ค.',c:'#f59e0b',n:'ดำเนินการตามแผน'},
+  {id:'3',t:'Q3 — เม.ย.–มิ.ย. ดำเนินการตามแผน',sh:'Q3 ดำเนินการ เม.ย.–มิ.ย.',c:'#f97316',n:'ดำเนินการตามแผน'},
+  {id:'4',t:'Q4 — ก.ค.–30 ก.ย. ทบทวน & ปิดปี',sh:'Q4 ทบทวน ก.ค.–ก.ย.',c:'#3b82f6',n:'ปิดปีก่อน 30 ก.ย.'},
+  {id:'5',t:'ต่อเนื่องตลอดปี (Ongoing)',sh:'Ongoing',c:'#8b90a8',n:''},
+  {id:'6',t:'ระยะยาว 4 ปี 2568–2572',sh:'4 ปี',c:'#ef4444',n:'เป้าหมายปลายวาระ'},
+];
+const S2 = ['2.1ก(1)','2.1ก(2)','2.1ก(3)','2.1ก(4)','2.1ข(1)','2.1ข(2)','2.2ก(1)','2.2ก(2)','2.2ก(3)','2.2ก(4)','2.2ก(5)','2.2ก(6)','2.2ข'];
+
+// ── DEFAULT DATA — built inline so it's available immediately ──────────────
+// ก่อน 30 ก.ย. = phase 0 (วางแผน), หลัง 1 ต.ค. = phase 1-4 (ดำเนินการตามแผน)
+// ADLI gaps added per request:
+//  2.1ก(2): +L, +I  |  2.1ก(3): +D,+L,+I  |  2.1ก(4): +D,+I
+//  2.1ข(1): +A,+L,+I  |  2.1ข(2): +D,+L,+I  |  2.2ก(2): +A,+L,+I
+//  2.2ก(3): +L,+I  |  2.2ก(4): +D,+L,+I  |  2.2ก(5): +L,+I
+//  2.2ก(6): +D(ใหม่),+L,+I  |  2.2ข: +I
+const DEF = [
+// ─── Phase 0: ก่อน 30 ก.ย. (วางแผนทุกอย่างให้เสร็จ) ───
+{id:1,ph:'0',sm:5,t:'[A] รวบรวมข้อมูล SWOT/PEST จากผู้รับผิดชอบทุกด้าน วิเคราะห์ครบ 8 ปัจจัย (ตาราง 2.1-2)',w:'มิ.ย.–ส.ค.',own:'งานนโยบายและแผน + รองคณบดีทุกด้าน',freq:'1 ครั้ง/ปี',how:'1) มอบหมายผู้รับผิดชอบ 8 ปัจจัยตามตาราง 2.1-2\n2) รวบรวมจาก KPI ย้อนหลัง, ผลสำรวจลูกค้า, THIP, EdPEx Feedback\n3) วิเคราะห์ SWOT+PEST จัดทำ Template\n4) นำเสนอผู้บริหาร',out:'ตาราง 2.1-2 ครบ 8 ปัจจัย + ผล SWOT/PEST',wh:'2.1ก(2)',adli:'A',oth:'หมวด 3 | หมวด 4 | หมวด 5',intg:'หมวด 3: ผลสำรวจความพึงพอใจ (3.1-2) เป็น Input ปัจจัยที่ 7\nหมวด 4: KPI Dashboard ย้อนหลัง 3-5 ปี\nหมวด 5: อัตรากำลัง (5.1-2) เป็น Input ปัจจัยที่ 5',ans:'ตาราง 2.1-2 สมบูรณ์',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:2,ph:'0',sm:8,t:'[L] ทบทวนระบบรวบรวมข้อมูลและเพิ่มแหล่งข้อมูลหากพบ Gap (Lesson Learned จากรอบที่ผ่านมา)',w:'ก.ย.',own:'งาน IT + งานนโยบายและแผน',freq:'1 ครั้ง/ปี',how:'1) ทบทวนว่าข้อมูลปัจจัยใดยังขาดหรือไม่น่าเชื่อถือ\n2) เปรียบเทียบกับ Gap Analysis รอบที่ผ่านมา\n3) กำหนดแหล่งข้อมูลใหม่หรือปรับวิธีการวิเคราะห์\n4) Update ตาราง 2.1-2 ให้สมบูรณ์ขึ้น',out:'ตาราง 2.1-2 ฉบับปรับปรุง + แผนพัฒนาแหล่งข้อมูล',wh:'2.1ก(2)',adli:'L',oth:'หมวด 4 | 4.1ก',intg:'หมวด 4 (4.1ก): ผลการทบทวนนำไปปรับปรุง Dashboard ตัวชี้วัด',ans:'ตาราง 2.1-2 ปรับปรุงจาก Lesson Learned',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:3,ph:'0',sm:8,t:'[I] บูรณาการผลวิเคราะห์ 2.1ก(2) เข้าสู่กระบวนการวางแผนปีถัดไปอย่างเป็นระบบ',w:'ก.ย.',own:'งานนโยบายและแผน + ทีมบริหาร',freq:'1 ครั้ง/ปี',how:'1) สรุปผลวิเคราะห์จากปัจจัยทั้ง 8 เป็น Strategic Information\n2) ถ่ายทอดเข้าตาราง 2.1-3 (BSC) และ 2.1-5 (วัตถุประสงค์)\n3) เชื่อมกับผลจาก หมวด 3 หมวด 4 หมวด 5 อย่างชัดเจน\n4) ใช้เป็น Input หลักสำหรับสัมมนา MED UP',out:'สารสนเทศเชิงกลยุทธ์พร้อมใช้ในสัมมนา',wh:'2.1ก(2)',adli:'I',oth:'หมวด 3 | หมวด 4 | หมวด 5 | 2.1ก(1)',intg:'2.1ก(1): เป็น Input ขั้นตอนที่ 1-2 ของกระบวนการวางแผน\nหมวด 5: ข้อมูลอัตรากำลังเชื่อมกับปัจจัยที่ 5-6',ans:'สารสนเทศเชิงกลยุทธ์ครบถ้วน',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:4,ph:'0',sm:7,t:'[A] จัดสัมมนา MED UP Strategic Workshop + ประเมิน Intelligent Risk โอกาสเชิงกลยุทธ์ (ก่อน 30 ก.ย.)',w:'ส.ค.–ก.ย.',own:'คณบดี + ทีมบริหาร + CPIRD + ศูนย์แพทย์ฯ',freq:'1 ครั้ง/ปี',how:'1) เตรียมข้อมูลนำเข้าจากกิจกรรม 1-3\n2) เชิญตัวแทนบุคลากร ผู้เรียน ผู้รับบริการ CPIRD\n3) ระดมความคิด SWOT+PESTEL กำหนดทิศทางกลยุทธ์\n4) ประเมินโอกาสเชิงกลยุทธ์ด้วย 4 มิติ (ผลที่คาดหวัง, ความเสี่ยง, สมรรถนะ CC1/CC2, ระดับยอมรับ)\n5) จำแนก "คุ้มเสี่ยง" vs "รอเงื่อนไข"',out:'ทิศทางกลยุทธ์ + ตาราง 2.1-4 Intelligent Risk ครบ',wh:'2.1ก(1) | 2.1ก(3)',adli:'A',oth:'หมวด 3 | 4.2ค | 6.2ค(3) | ตาราง P.1-10',intg:'4.2ค: กระบวนการตัดสินใจนวัตกรรม (บังคับเชื่อมตามเกณฑ์)\n6.2ค(3): บริหารความเสี่ยงโดยรวมองค์กร',ans:'ทิศทางกลยุทธ์ + ตาราง 2.1-4 ครบ',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:5,ph:'0',sm:8,t:'[D] ดำเนิน Pilot Project สำหรับโอกาส Intelligent Risk ที่ได้รับการอนุมัติ',w:'ก.ย.–ต.ค.',own:'ทีมบริหาร + ผู้รับผิดชอบโครงการ',freq:'ตามโอกาสที่อนุมัติ',how:'1) เลือกโอกาสที่ผ่านเกณฑ์ Intelligent Risk\n2) กำหนด Pilot Project ขนาดเล็กก่อนขยายผล\n3) จัดสรรทรัพยากรเฉพาะสำหรับนวัตกรรม\n4) ติดตามผลและรายงานต่อผู้บริหาร',out:'Pilot Project ดำเนินการ + ผลเบื้องต้น',wh:'2.1ก(3)',adli:'D',oth:'4.2ค | 6.2ค(3) | 2.2ก(1)',intg:'4.2ค: กระบวนการนวัตกรรม\n2.2ก(1): โอกาสที่ผ่านเกณฑ์ถูกบรรจุเป็นแผนปฏิบัติการ',ans:'Pilot Project ดำเนินการได้',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:6,ph:'0',sm:9,t:'[L] เรียนรู้จาก Pilot Project ปรับปรุงและขยายผลโอกาสเชิงกลยุทธ์',w:'ต.ค.–พ.ย.',own:'ทีมบริหาร + ผู้รับผิดชอบโครงการ',freq:'ตามสถานการณ์',how:'1) ประเมินผล Pilot Project\n2) หากผลดี: วางแผนขยายผลเต็มรูปแบบ\n3) หากผลไม่ดี: บันทึก Lesson Learned ปรับแนวทาง\n4) โอกาสที่รอเงื่อนไข: พิจารณาใหม่รอบถัดไป',out:'Lesson Learned จาก Pilot + แผนขยายผล/ปรับแนวทาง',wh:'2.1ก(3)',adli:'L',oth:'4.2ค | KM หมวด 4.2',intg:'4.2ค: ผลนวัตกรรมที่วัดได้\nหมวด 4.2: KM จัดเก็บ Lesson Learned',ans:'Lesson Learned + แผนขยายผล',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:7,ph:'0',sm:8,t:'[I] บูรณาการ Intelligent Risk เข้ากับแผนปฏิบัติการ การจัดสรรทรัพยากร และ KPI',w:'ก.ย.–ต.ค.',own:'ทีมบริหาร + งานนโยบายและแผน',freq:'1 ครั้ง/ปี',how:'1) นำโอกาสที่ผ่านเกณฑ์บรรจุในแผนปฏิบัติการ (2.2ก(1))\n2) จัดสรรทรัพยากรเฉพาะ (2.2ก(3))\n3) กำหนด KPI วัดผลนวัตกรรม\n4) รายงานกระบวนการตัดสินใจใน 4.2ค',out:'โอกาสที่ผ่านเกณฑ์ถูกบรรจุในแผนพร้อม KPI และทรัพยากร',wh:'2.1ก(3)',adli:'I',oth:'2.2ก(1) | 2.2ก(3) | 4.2ค',intg:'2.2ก(1): แผนปฏิบัติการ\n2.2ก(3): การจัดสรรทรัพยากร\n4.2ค: กระบวนการนวัตกรรม',ans:'แผน + KPI + ทรัพยากรรองรับโอกาสเชิงกลยุทธ์',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:8,ph:'0',sm:7,t:'[A] ทบทวนสมรรถนะหลัก VRIO ตัดสินใจ Outsource vs ดำเนินการเอง vs พัฒนาในอนาคต',w:'ส.ค.–ก.ย.',own:'คณบดี + ทีมบริหาร',freq:'1 ครั้ง/ปี',how:'1) ทบทวน CC1 (เครือข่าย) CC2 (ความคล่องตัว)\n2) ประเมินกระบวนการด้วยเกณฑ์ 5 ข้อ\n3) จัดทำตาราง Outsourcing แยกตามพันธกิจ\n4) ระบุสมรรถนะหลักในอนาคตที่ต้องพัฒนา',out:'ตาราง Outsourcing ครบ + Core Competency อนาคต',wh:'2.1ก(4)',adli:'A',oth:'หมวด 5 | หมวด 6.1 | ตาราง 6.2-2',intg:'หมวด 5 (5.1-2): แผนอัตรากำลังสอดคล้องกับสมรรถนะที่ Outsource\nหมวด 6 (6.1-1): กำหนดกระบวนการทำงานจากผล Outsource',ans:'ตาราง Outsourcing ครบ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:9,ph:'0',sm:9,t:'[D] ดำเนินการตามแผน Outsource และพัฒนาสมรรถนะหลักภายใน',w:'ต.ค.–ก.ย. (ตลอดปี)',own:'คณบดี + หัวหน้าหน่วยงาน',freq:'ต่อเนื่องตลอดปี',how:'1) ส่งงาน Outsource ให้ผู้ส่งมอบตามสัญญา\n2) พัฒนาสมรรถนะหลักภายในตามแผน\n3) ติดตาม KPI ของผู้ส่งมอบรายไตรมาส\n4) รายงานผลต่อผู้บริหาร',out:'งาน Outsource ดำเนินไปตามแผน + KPI ผ่านเกณฑ์',wh:'2.1ก(4)',adli:'D',oth:'หมวด 5 | หมวด 6.1 | ตาราง P.1-9',intg:'หมวด 6.1: กระบวนการหลักและสนับสนุน\nตาราง P.1-9: ผู้ส่งมอบและคู่ความร่วมมือ',ans:'Outsource ดำเนินการตามแผน',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:10,ph:'0',sm:8,t:'[I] บูรณาการการตัดสินใจ Outsource กับแผนบุคลากร กระบวนการหมวด 6 และ BSC หมวด 4',w:'ก.ย.',own:'คณบดี + ทีมบริหาร',freq:'1 ครั้ง/ปี',how:'1) ผลทบทวน Outsource เป็น Input แผนบุคลากร (5.1-2)\n2) ปรับกระบวนการทำงานหลัก/สนับสนุน (หมวด 6)\n3) ติดตาม KPI Outsource ผ่าน BSC (4.1-1)\n4) บริหารความเสี่ยง Outsource ใน 6.2ค(3)',out:'แผนบุคลากร + กระบวนการ + BSC สอดคล้องกับ Outsource',wh:'2.1ก(4)',adli:'I',oth:'หมวด 4 | หมวด 5 | หมวด 6 | 6.2ค(3)',intg:'ตาราง 4.1-1: ติดตาม KPI Outsource\nหมวด 5 (5.1-2): แผนอัตรากำลัง\nหมวด 6: ออกแบบกระบวนการ',ans:'ระบบ Outsource บูรณาการครบทุกหมวด',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:11,ph:'0',sm:8,t:'[A] จัดลำดับความสำคัญเชิงกลยุทธ์ 4 ด้าน + จัดทำวัตถุประสงค์ 36 ข้อ (ก่อน 30 ก.ย.)',w:'ก.ย.',own:'คณบดี + ทีมบริหาร',freq:'1 ครั้ง/ปี',how:'1) นำผลสัมมนามาจัดลำดับ Priority 1-4\n2) ถ่ายทอดเป็นวัตถุประสงค์เชิงกลยุทธ์ 36 ข้อ (ตาราง 2.1-5)\n3) กำหนดตารางเวลาระยะสั้น/ยาว\n4) ระบุการเปลี่ยนแปลงสำคัญในแต่ละด้าน',out:'ตาราง 2.1-5 วัตถุประสงค์ 36 ข้อ ครบ (เสร็จก่อน 30 ก.ย.)',wh:'2.1ข(1)',adli:'A',oth:'ตาราง 2.1-5 | BSC | 2.1ก(1)',intg:'ตาราง 2.1-3: BSC 4 มิติ\nตาราง 2.1-5: วัตถุประสงค์เชิงกลยุทธ์',ans:'ตาราง 2.1-5 ครบ',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:12,ph:'0',sm:8,t:'[L] เรียนรู้จากผลการดำเนินงานปีที่ผ่านมา ปรับวัตถุประสงค์เชิงกลยุทธ์ที่ไม่สอดคล้องกับบริบทที่เปลี่ยน',w:'ก.ย.',own:'คณบดี + ทีมบริหาร + คยภ.',freq:'1 ครั้ง/ปี',how:'1) รวบรวมผล KPI ปีที่ผ่านมาทุกวัตถุประสงค์\n2) วิเคราะห์ว่าวัตถุประสงค์ใดต้องปรับ/ยกเลิก/เพิ่มใหม่\n3) ตรวจสอบสาเหตุ: ดำเนินการไม่สอดคล้อง vs วัตถุประสงค์ไม่เหมาะ\n4) เสนอปรับวัตถุประสงค์ในรอบวางแผนถัดไป',out:'วัตถุประสงค์ที่ปรับปรุงจาก Lesson Learned ปีที่ผ่านมา',wh:'2.1ข(1)',adli:'L',oth:'2.2ก(6) | หมวด 4 (BSC) | 2.1ก(1) ขั้นตอน 7',intg:'2.2ก(6): ผลการคาดการณ์เทียบจริง\nหมวด 4 (4.1-1): BSC Dashboard',ans:'วัตถุประสงค์ปรับปรุงจาก Lesson Learned',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:13,ph:'0',sm:8,t:'[I] บูรณาการวัตถุประสงค์เชิงกลยุทธ์กับ KPI ทุกระดับ IDP บุคลากร และแผนหน่วยงาน (หมวด 6)',w:'ก.ย.–ต.ค.',own:'งานนโยบายและแผน + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) Cascade วัตถุประสงค์ → KPI องค์กร → KPI หน่วยงาน → IDP บุคคล\n2) บรรจุ KPI ใน BSC 4 มิติ (ตาราง 4.1-1)\n3) แผนหน่วยงาน (หมวด 6) สอดคล้องกับวัตถุประสงค์\n4) สื่อสารผ่าน One Day Faculty',out:'ระบบ Cascade KPI ครบ 3 ระดับ + IDP 100%',wh:'2.1ข(1)',adli:'I',oth:'หมวด 4 (4.1-1) | หมวด 5 (IDP) | หมวด 6',intg:'หมวด 4 (4.1-1): KPI บรรจุใน BSC\nหมวด 5.2: IDP เชื่อมกับ KPI',ans:'Cascade KPI ครบทุกระดับ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:14,ph:'0',sm:8,t:'[A] ตรวจสอบความสมดุลวัตถุประสงค์ 36 ข้อ ครบ 3 ประเด็น (SC/SA/CC + เวลา + Stakeholder)',w:'ก.ย.',own:'คณบดี + ทีมบริหาร',freq:'1 ครั้ง/ปี',how:'1) ตรวจสอบครอบคลุมพันธกิจ 3 ด้าน\n2) ตรวจสอบ BSC ครบ 4 มิติ\n3) ตรวจสอบสมดุลระยะสั้น/ยาว\n4) ตรวจสอบผู้มีส่วนได้ส่วนเสียครบทุกกลุ่ม (Student Model Canvas)',out:'ตาราง Balance ครบ 3 ประเด็น',wh:'2.1ข(2)',adli:'A',oth:'หมวด 3 | หมวด 5 | Student Model Canvas',intg:'หมวด 3: ความต้องการลูกค้าครอบคลุมใน Balance Check\nหมวด 5: ข้อจำกัดบุคลากรเป็นปัจจัยเงื่อนไข',ans:'ตาราง Balance ครบ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:15,ph:'0',sm:8,t:'[D] กำหนดเงื่อนไขที่ชัดเจนเมื่อความต้องการแข่งขันกัน และสื่อสารให้ผู้มีส่วนได้ส่วนเสียทราบ',w:'ก.ย.–ต.ค.',own:'คณบดี + รองคณบดีวิชาการ',freq:'1 ครั้ง/ปี',how:'1) ระบุคู่ความต้องการที่ขัดแย้งกัน (เช่น ขยายนิสิต vs คุณภาพการสอน)\n2) กำหนดเงื่อนไขการตัดสินใจที่ชัดเจน\n3) สื่อสารเงื่อนไขให้ Stakeholder ทุกกลุ่มทราบ\n4) บันทึกในตาราง Balance',out:'เงื่อนไขการจัดสมดุลที่ชัดเจน + Stakeholder รับทราบ',wh:'2.1ข(2)',adli:'D',oth:'หมวด 3 | 2.2ก(2) | ตาราง P.1-10',intg:'หมวด 3: Stakeholder ทุกกลุ่มรับทราบเงื่อนไข',ans:'เงื่อนไขสมดุลชัดเจน + สื่อสารครบ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:16,ph:'0',sm:8,t:'[L] ทบทวนความสมดุลรายปี เมื่อมิติใดขาดสมดุล ปรับหรือเพิ่มวัตถุประสงค์ในรอบถัดไป',w:'ก.ย.',own:'คณบดี + ทีมบริหาร',freq:'1 ครั้ง/ปี',how:'1) รวบรวมผลจากระบบ BSC และการประชุมทบทวนผลการดำเนินการ\n2) ระบุว่ามิติใดยังขาดสมดุล\n3) เสนอวัตถุประสงค์เพิ่มเติมหรือปรับค่าเป้าหมาย\n4) บันทึก Lesson Learned (ตัวอย่าง: SC5 จาก "ภาระงานสูง" → "รักษาบุคลากรระยะยาว")',out:'รายงานทบทวนความสมดุล + วัตถุประสงค์ที่ปรับปรุง',wh:'2.1ข(2)',adli:'L',oth:'หมวด 4 (BSC) | 2.2ก(6)',intg:'หมวด 4 (4.1-1): BSC Dashboard แสดงความสมดุล\n2.2ก(6): การคาดการณ์ผลเทียบจริง',ans:'ความสมดุลปรับปรุงจาก Lesson Learned',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:17,ph:'0',sm:8,t:'[I] บูรณาการการพิจารณาสมดุลกับข้อมูล หมวด 3, 4, 5 สร้างวงจรการเรียนรู้ที่ต่อเนื่อง',w:'ก.ย.–ต.ค.',own:'งานนโยบายและแผน',freq:'1 ครั้ง/ปี',how:'1) ตรวจสอบว่าความสมดุลที่กำหนดสอดคล้องกับข้อมูลจริงจาก หมวด 3 (ลูกค้า), หมวด 4 (BSC), หมวด 5 (บุคลากร)\n2) ปรับเงื่อนไขความสมดุลให้สะท้อนบริบทจริง\n3) เชื่อมผลการเรียนรู้เข้าสู่วงจรวางแผนกลยุทธ์ปีถัดไป',out:'วงจรการเรียนรู้ระหว่างความสมดุลกับข้อมูลจริงทุกหมวด',wh:'2.1ข(2)',adli:'I',oth:'หมวด 3 | หมวด 4 | หมวด 5 | 2.1ก(1)',intg:'หมวด 3: ข้อมูลลูกค้ายืนยันความสมดุลที่กำหนด\nหมวด 4: BSC ติดตามความสมดุลอย่างต่อเนื่อง',ans:'วงจรการเรียนรู้ความสมดุลครบถ้วน',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+// ─── Phase 1: 1 ต.ค.+ Q1 ดำเนินการตามแผน ───
+{id:18,ph:'1',sm:9,t:'[1 ต.ค.] เปิดระบบควบคุมภายใน 4 ด้าน Dashboard 4 สี ใช้งานจริง',w:'1 ต.ค.',own:'รองคณบดีฝ่ายวิจัยฯ + คยภ.',freq:'เปิด 1 ต.ค. ทบทวนทุกเดือน',how:'1) กำหนดตัวชี้วัด 4 ด้าน ตามตาราง 2.2-1\n2) ตั้งค่า Dashboard 4 ระดับสี (เขียว/เหลือง/ส้ม/แดง)\n3) มอบหมายผู้รับผิดชอบรายงานทุกเดือน\n4) กำหนด Trigger: KPI สีส้ม/แดงต้องรายงานทันที',out:'ระบบ Dashboard 4 สี ใช้งานได้จริงตั้งแต่ 1 ต.ค.',wh:'2.2ก(5) | 2.2ข',adli:'A, D',oth:'หมวด 4 (4.1-1) | ตาราง 2.2-1 | 7.4-11',intg:'หมวด 4 (4.1-1): BSC Dashboard ติดตาม KPI ครบ 4 มิติ\n2.2ข: สีส้ม/แดงเป็นสัญญาณให้ปรับแผน',ans:'BSC Dashboard ใช้งานต่อเนื่อง',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:19,ph:'1',sm:9,t:'[ต.ค.–ธ.ค.] จัดทำแผนยุทธศาสตร์ 4 ปี + แผนปฏิบัติการประจำปี + KPI ทุกข้อ',w:'ต.ค.–ธ.ค.',own:'ทีมบริหาร + งานนโยบายและแผน',freq:'แผน 4 ปี: ต้นวาระ | ประจำปี: ทุกปี',how:'1) ถ่ายทอดวัตถุประสงค์ 36 ข้อ → แผนปฏิบัติการ\n2) กำหนด KPI เป้าหมาย ผู้รับผิดชอบ กรอบเวลา\n3) บรรจุ KPI ใน BSC 4 มิติ (ตาราง 4.1-1)\n4) เพิ่มแผนตามนโยบาย มพ. (ตาราง 2.1-6)',out:'ตาราง 2.1-5, 2.1-6, 2.2-XX แผนปฏิบัติการครบ',wh:'2.2ก(1)',adli:'A, D',oth:'หมวด 4 (BSC) | หมวด 6',intg:'หมวด 4 (4.1-1): KPI บรรจุใน BSC\nหมวด 6: แผนหน่วยงานสอดคล้องกับวัตถุประสงค์',ans:'ตาราง 2.1-5, 2.1-6 ครบ',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:20,ph:'1',sm:9,t:'[ต.ค.–ธ.ค.] จัดทำแผนอัตรากำลัง 4 ปี (ตาราง 5.1-2) ครบ 4 กลุ่ม + IDP 100%',w:'ต.ค.–ธ.ค.',own:'รองคณบดีฝ่ายบริหาร + งาน HRD',freq:'แผน 4 ปี: ต้นวาระ | IDP: ทุกปี',how:'1) วิเคราะห์ความต้องการบุคลากรจากแผนยุทธศาสตร์\n2) จัดทำแผน 4 กลุ่ม (ผู้บริหาร อาจารย์ สายวิชาชีพ สายสนับสนุน)\n3) ระบุจำนวน ประเภท กรอบเวลาการสรรหา\n4) จัดทำ IDP รายบุคคล เชื่อมกับ KPI',out:'ตาราง 5.1-2 + IDP 100% ของบุคลากร',wh:'2.2ก(4)',adli:'A, D',oth:'หมวด 5 | 7.3ก(1)',intg:'หมวด 5.1ก: แผนอัตรากำลังสอดคล้องกับขีดความสามารถที่ต้องการ',ans:'ตาราง 5.1-2 + IDP ครบ',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:21,ph:'1',sm:9,t:'[ต.ค.–ธ.ค.] จัดทำแผนงบประมาณประจำปี แยก 2 พันธกิจ ตาม Priority 1–4',w:'ต.ค.–ธ.ค.',own:'คณบดี + ผอ.รพ. + งานการเงิน',freq:'1 ครั้ง/ปี',how:'1) คาดการณ์รายได้ทั้ง 2 พันธกิจ\n2) จัดสรรตาม Priority 1-4 ก่อนงบประจำ\n3) ตรวจสอบครบ BSC 4 มิติ\n4) สำรองงบ Emergency + แยกบัญชีชัดเจน',out:'แผนงบประมาณ + กระบวนการจัดสรร 4 ขั้นตอน',wh:'2.2ก(3)',adli:'A, D',oth:'7.5-19 | 7.5-9 | 6.2ค(3)',intg:'6.2ค(3): บริหารความเสี่ยงด้านการเงิน',ans:'แผนงบประมาณครบ 4 ขั้นตอน',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:22,ph:'1',sm:9,t:'[ธ.ค.–ม.ค.] จัดทำตาราง Projection KPI ระยะสั้น–ยาว เทียบคู่เทียบ (ตาราง 2.2ก(6))',w:'ธ.ค.–ม.ค.',own:'รองคณบดีวิจัยฯ + งานนโยบายและแผน',freq:'1 ครั้ง/ปี (อัปเดตทุก 6 เดือน)',how:'1) วิเคราะห์แนวโน้ม KPI ย้อนหลัง 3-5 ปี\n2) คาดการณ์ระยะสั้น (2568-2569) และยาว (2570-2572)\n3) เทียบกับคู่เทียบ P.2-3 ระบุ ▲/=/▼\n4) กำหนดแผนรับมือหาก KPI ต่ำกว่าคู่เทียบ',out:'ตาราง 2.2ก(6) Projection + สถานะ ▲/=/▼',wh:'2.2ก(6)',adli:'A',oth:'ตาราง P.2-3 | หมวด 4 (4.1ข)',intg:'หมวด 4 (4.1ข): BSC Dashboard แสดงค่าจริงเทียบ Projection',ans:'ตาราง Projection ระยะสั้น+ยาว',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:23,ph:'1',sm:9,t:'[ม.ค.] จัดทำตาราง KPI ครบ BSC 4 มิติ × 3 พันธกิจ Mapping วัตถุประสงค์เชิงกลยุทธ์',w:'ม.ค.',own:'งานนโยบายและแผน + งานประกันคุณภาพ',freq:'1 ครั้ง/ปี',how:'1) กำหนด KPI ตามหลักการ 3 ประการ\n2) Mapping KPI กับวัตถุประสงค์ ≥ 1 ข้อ\n3) ครบ BSC 4 มิติ × 3 พันธกิจ\n4) กำหนดคู่เทียบและวิธีคาดการณ์แต่ละ KPI',out:'ตาราง 2.2ก(5) KPI ครบ + Mapping คอลัมน์',wh:'2.2ก(5)',adli:'A, I',oth:'หมวด 4 (ตาราง 4.1-1)',intg:'หมวด 4 (4.1-1): KPI ทุกตัวบรรจุใน BSC\nCascade 3 ระดับ: องค์กร → หน่วยงาน → บุคคล',ans:'ตาราง KPI ครบ 4 มิติ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+// ─── Phase 2: Q2 ม.ค.–มี.ค. ───
+{id:24,ph:'2',sm:9,t:'[ก.พ.–มี.ค.] คณบดีเยี่ยมศูนย์แพทย์ฯ รพ.พะเยา + รพ.นครพิงค์ ถ่ายทอดแผน WFME + PLO',w:'ก.พ.–มี.ค.',own:'คณบดี + รองคณบดีวิชาการ',freq:'2 ครั้ง/ปี',how:'1) เตรียมสไลด์แผนปฏิบัติการด้านการศึกษา\n2) ถ่ายทอดเกณฑ์ WFME ที่ศูนย์ฯ ต้องปฏิบัติตาม\n3) แจ้ง PLO ผลสัมฤทธิ์นิสิตชั้นคลินิกที่คาดหวัง\n4) รับฟัง Pain Point ผ่าน Small Group',out:'บันทึกการประชุม + แผนแก้ไข Pain Point ของศูนย์ฯ',wh:'2.2ก(2)',adli:'D',oth:'ตาราง P.1-10 | 7.4-7 | 7.1-5',intg:'ตาราง P.1-10: ช่องทางสื่อสารกับคู่ความร่วมมือ',ans:'บันทึกการประชุม + Plan',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:25,ph:'2',sm:10,t:'[A] ประเมินความต้องการและความคาดหวังของคู่ความร่วมมือก่อนถ่ายทอดแผน (2.2ก(2))',w:'ม.ค.–ก.พ.',own:'งานนโยบายและแผน + หัวหน้าหน่วยงาน',freq:'1 ครั้ง/ปี',how:'1) รวบรวม Pain Point และความต้องการจากคู่ความร่วมมือปีก่อน\n2) วิเคราะห์ว่าแผนปฏิบัติการปีนี้ตอบสนองหรือไม่\n3) ปรับกลไกการถ่ายทอดให้เหมาะกับแต่ละกลุ่ม',out:'ข้อมูลความต้องการคู่ความร่วมมือ + แผนการถ่ายทอดที่ปรับแล้ว',wh:'2.2ก(2)',adli:'A',oth:'หมวด 3 | ตาราง P.1-10',intg:'หมวด 3: ข้อมูลความต้องการลูกค้าและ Stakeholder',ans:'แผนการถ่ายทอดที่สอดคล้องกับความต้องการ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:26,ph:'2',sm:9,t:'[L] ทบทวนประสิทธิผลของช่องทางถ่ายทอดแผน ปรับกลไกหากพบว่ายังไม่ครอบคลุม',w:'มี.ค.',own:'งานนโยบายและแผน + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) สำรวจว่าบุคลากร/คู่ความร่วมมือเข้าใจแผนถูกต้องหรือไม่\n2) ประเมินช่องทางที่ได้ผลดี/ไม่ดี\n3) ปรับเพิ่มช่องทางหรือความถี่การถ่ายทอด\n4) บันทึก Lesson Learned เพื่อปรับปีถัดไป',out:'รายงานทบทวนประสิทธิผลช่องทางถ่ายทอดแผน',wh:'2.2ก(2)',adli:'L',oth:'หมวด 5.2 | 7.4-5',intg:'7.4-5: บุคลากรรับรู้วิสัยทัศน์และยุทธศาสตร์ ≥ 80%',ans:'ช่องทางถ่ายทอดปรับปรุง',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:27,ph:'2',sm:9,t:'[I] บูรณาการการถ่ายทอดแผนให้ครอบคลุมทุกกลุ่ม: บุคลากร คู่ความร่วมมือ นิสิต ชุมชน',w:'ก.พ.–มี.ค.',own:'คณบดี + รองคณบดี + หัวหน้าหน่วยงาน',freq:'1 ครั้ง/ปี',how:'1) One Day Faculty → บุคลากรทุกคน (100%)\n2) คณบดีเยี่ยมศูนย์แพทย์ฯ → CPIRD / ศูนย์แพทย์ฯ\n3) Town Hall / ประชุมบริหาร → Stakeholder ภายนอก\n4) ลงพื้นที่ชุมชน → ภาคีเครือข่าย Maeka Model',out:'บุคลากรรับรู้วิสัยทัศน์ ≥ 80% + คู่ความร่วมมือรับทราบแผน',wh:'2.2ก(2)',adli:'I',oth:'หมวด 3 | หมวด 5.2 | ตาราง P.1-10 | 7.4-5',intg:'7.4-5: ตัวชี้วัดการรับรู้วิสัยทัศน์\nตาราง P.1-10: ช่องทางสื่อสารแต่ละกลุ่ม',ans:'ครอบคลุมทุกกลุ่ม Stakeholder',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:28,ph:'2',sm:0,t:'[L] ทบทวนและปรับปรุงกระบวนการจัดสรรทรัพยากรจาก Lesson Learned ปีที่ผ่านมา',w:'ม.ค.–ก.พ.',own:'คณบดี + ผอ.รพ. + คทอ.',freq:'1 ครั้ง/ปี',how:'1) ทบทวนว่าการจัดสรรงบปีที่ผ่านมาตรงตาม Priority หรือไม่\n2) วิเคราะห์ว่ามีทรัพยากรถูกจัดสรรไปนอก Priority หรือไม่\n3) ปรับเกณฑ์การจัดสรรให้ชัดเจนขึ้น\n4) บันทึก Lesson Learned',out:'กระบวนการจัดสรรทรัพยากรที่ปรับปรุงแล้ว',wh:'2.2ก(3)',adli:'L',oth:'7.5-19 | 7.5-20 | 6.2ค(3)',intg:'7.5-19: ร้อยละเบิกจ่ายตามแผน\n7.5-20: ร้อยละความสำเร็จตามแผนยุทธศาสตร์',ans:'กระบวนการจัดสรรปรับปรุงจาก Lesson Learned',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:29,ph:'2',sm:0,t:'[I] บูรณาการการจัดสรรทรัพยากรกับแผนบุคลากร BSC และการบริหารความเสี่ยง',w:'ม.ค.–ก.พ.',own:'คณบดี + งานการเงิน + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) ตรวจสอบงบ HRD สอดคล้องกับแผนอัตรากำลัง (2.2ก(4))\n2) ตรวจสอบตัวชี้วัดการเงินครบใน BSC (หมวด 4)\n3) บริหารความเสี่ยงด้านการเงินตามตาราง 2.2ก(3)-2\n4) รายงาน CFO รายเดือน',out:'ระบบจัดสรรทรัพยากรบูรณาการกับ HRD + BSC + ความเสี่ยง',wh:'2.2ก(3)',adli:'I',oth:'2.2ก(4) | หมวด 4 | 6.2ค(3)',intg:'2.2ก(4): งบ HRD สอดคล้องกับแผนบุคลากร\nหมวด 4 (4.1-1): ตัวชี้วัดการเงินใน BSC',ans:'ระบบจัดสรรทรัพยากรบูรณาการครบ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:30,ph:'2',sm:0,t:'[D] ทบทวนและปรับปรุงแผนด้านบุคลากรจากสถานการณ์ที่เปลี่ยนแปลง',w:'ม.ค.–ก.พ.',own:'รองคณบดีฝ่ายบริหาร + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) ทบทวนแผนอัตรากำลังเทียบกับความต้องการจริง\n2) ปรับแผนสรรหาหากมีอัตราลาออกหรือตำแหน่งว่าง\n3) ปรับ IDP ให้สอดคล้องกับทิศทางกลยุทธ์ใหม่\n4) Update ตาราง 5.1-2',out:'ตาราง 5.1-2 ปรับปรุง + IDP อัปเดต',wh:'2.2ก(4)',adli:'D',oth:'หมวด 5 (5.1ก) | SC5 | P.1-4',intg:'หมวด 5.1ก: แผนอัตรากำลังสอดคล้องกับขีดความสามารถ\nP.1-4: SC5 ความท้าทายด้านบุคลากร',ans:'ตาราง 5.1-2 และ IDP ปรับปรุงแล้ว',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:31,ph:'2',sm:0,t:'[L] เรียนรู้จากผลการพัฒนาบุคลากร SC5 จาก "ภาระงานสูง" → "รักษาบุคลากรระยะยาว"',w:'ม.ค.–ก.พ.',own:'รองคณบดีฝ่ายบริหาร + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) ทบทวนผลโครงการพัฒนาบุคลากรปีที่ผ่านมา\n2) วิเคราะห์ว่าแผน HRD ตอบสนองต่อ Engagement จริงหรือไม่\n3) ปรับแผนให้ครอบคลุม Voice of Employee, Recognition, Career Path\n4) บันทึก Lesson Learned (SC5 evolution)',out:'แผน HRD ปรับปรุง + Lesson Learned SC5',wh:'2.2ก(4)',adli:'L',oth:'หมวด 5.2 | 7.3ก | SC5',intg:'หมวด 5.2: ความผูกพันบุคลากร\n7.3ก: ผลลัพธ์ด้านบุคลากร',ans:'แผน HRD ปรับปรุงจาก Lesson Learned SC5',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:32,ph:'2',sm:0,t:'[I] บูรณาการแผนบุคลากรกับแผนขยายองค์กร เงื่อนไขการขยายนิสิต/โรงพยาบาล',w:'ม.ค.–ก.พ.',own:'คณบดี + รองคณบดีวิชาการ + ผอ.รพ.',freq:'1 ครั้ง/ปี',how:'1) ตรวจสอบว่าแผนบุคลากรรองรับแผนขยายหรือไม่\n2) กำหนดเงื่อนไข: ขยายนิสิต 68→80 ต้องมีอาจารย์เพียงพอก่อน\n3) กำหนดเงื่อนไข: ขยาย รพ. 300 เตียงต้องมีบุคลากรพร้อม\n4) บูรณาการแผนสรรหาล่วงหน้า',out:'แผนบุคลากรบูรณาการกับเงื่อนไขการขยายองค์กร',wh:'2.2ก(4)',adli:'I',oth:'2.2ก(1) | ตาราง 5.1-2 | 2.1ข(1)',intg:'2.2ก(1): แผนขยายนิสิต/โรงพยาบาลเป็น Priority 2 และ 4\n2.1ข(1): วัตถุประสงค์ 3.1 และ 5.2',ans:'แผนบุคลากรสอดคล้องกับเงื่อนไขการขยาย',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:33,ph:'2',sm:0,t:'[L] ทบทวนและปรับปรุงตัวชี้วัด KPI ที่ไม่สะท้อนผลจริง เพิ่มตัวชี้วัดใหม่ที่จำเป็น',w:'ม.ค.–ก.พ.',own:'งานนโยบายและแผน + งานประกันคุณภาพ',freq:'1 ครั้ง/ปี',how:'1) ทบทวนว่า KPI ปีที่ผ่านมาสะท้อน Ecosystem จริงหรือไม่\n2) หากไม่สะท้อน: ปรับหรือเพิ่มตัวชี้วัดใหม่\n3) ตัวอย่าง: เพิ่ม "ทุนวิจัยบูรณาการ" + "Research Cluster" แทนแค่จำนวนวิจัย\n4) ทดสอบว่าตัวชี้วัดใหม่วัดได้จริง',out:'ชุด KPI ปรับปรุง + เหตุผลการเปลี่ยนแปลง',wh:'2.2ก(5)',adli:'L',oth:'หมวด 4 (4.1-1) | 7.1-23 | 7.1-24',intg:'หมวด 4 (4.1-1): BSC Dashboard อัปเดต KPI ใหม่\n7.1-23: Research Cluster เป็นตัวชี้วัดใหม่',ans:'KPI ปรับปรุงสะท้อน Ecosystem จริง',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:34,ph:'2',sm:0,t:'[I] บูรณาการตัวชี้วัดกับระบบ BSC Dashboard ให้ครอบคลุม 3 ระดับ (องค์กร → หน่วยงาน → บุคคล)',w:'ม.ค.–ก.พ.',own:'งานนโยบายและแผน + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) ตรวจสอบ KPI ระดับองค์กรมี Cascade ลงหน่วยงานครบ\n2) ตรวจสอบ KPI ระดับหน่วยงาน Cascade ลง IDP บุคคลครบ\n3) ตรวจสอบครอบคลุม BSC 4 มิติ × 3 พันธกิจ\n4) ใช้ BSC Dashboard ติดตามความสอดคล้องอย่างต่อเนื่อง',out:'ระบบ Cascade KPI 3 ระดับ บูรณาการใน BSC Dashboard',wh:'2.2ก(5)',adli:'I',oth:'หมวด 4 (4.1-1) | หมวด 5 (IDP) | หมวด 6',intg:'หมวด 4 (4.1-1): BSC Dashboard แสดง Cascade ครบ 3 ระดับ',ans:'BSC Dashboard บูรณาการ 3 ระดับครบ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+// ─── Phase 3: Q3 เม.ย.–มิ.ย. ───
+{id:35,ph:'3',sm:3,t:'[เม.ย.] เปิดใช้งาน Research Ecosystem: Research Cluster ≥ 1 + Research Clinic',w:'เม.ย.',own:'รองคณบดีวิจัยฯ + Research Clinic Team',freq:'จัดตั้ง 1 ครั้ง ขยายทุกปี',how:'1) ระบุสาขาวิจัย Cluster แรก\n2) หาอาจารย์นำกลุ่ม ≥ 3 คน\n3) จัดตั้ง Research Clinic รับ Walk-in ปรึกษา Methodology\n4) จัดสรรทุนวิจัยบูรณาการระหว่างคณะ',out:'Research Cluster ≥ 1 + Research Clinic เปิดทำการ',wh:'2.2ก(1)',adli:'D',oth:'7.1-11, 7.1-23, 7.1-24 | 4.2ค',intg:'4.2ค: Research Ecosystem เป็นนวัตกรรมที่มุ่งสร้าง',ans:'Research Cluster + Clinic เปิดทำการ',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:36,ph:'3',sm:3,t:'[เม.ย.–มิ.ย.] เริ่ม New Clinical Programs ≥ 1 Program ปีแรก ตาม Service Plan',w:'เม.ย.–มิ.ย.',own:'ผอ.รพ. + รองผอ.',freq:'เพิ่มปีละ 1 Program เป้าหมาย ≥ 3 ปี 2572',how:'1) คัดเลือก Program แรก (Ortho/GI/Neuro/Skin)\n2) ประเมินความพร้อมบุคลากรและอุปกรณ์\n3) จัดทำ Service Plan + KPI รายได้\n4) เปิดบริการและติดตาม CFO รายเดือน',out:'New Clinical Program ≥ 1 เปิดบริการ + รายได้ใหม่',wh:'2.2ก(1)',adli:'D',oth:'7.5-17, 7.5-16 | หมวด 6.1',intg:'หมวด 6.1: กระบวนการ New Clinical Program เป็นกระบวนการหลักใหม่',ans:'New Program เปิด + รายได้เพิ่ม',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:37,ph:'3',sm:1,t:'[เม.ย.–มิ.ย.] One Day Faculty + IDP ถ่ายทอดแผนยุทธศาสตร์ให้บุคลากรทุกคน 100%',w:'ก.พ.–มี.ค.',own:'คณบดี + รองคณบดี + งาน HRD',freq:'1 ครั้ง/ปี',how:'1) จัด One Day Faculty รวมบุคลากรทุกคน\n2) นำเสนอวิสัยทัศน์ ค่านิยม MEDUP + แผนปฏิบัติการ\n3) แบ่งกลุ่มย่อยชี้แจง KPI ที่แต่ละกลุ่มรับผิดชอบ\n4) ให้บุคลากรทุกคน sign KPI Acknowledgment',out:'บุคลากรรับรู้วิสัยทัศน์ ≥ 80% (7.4-5)',wh:'2.2ก(2)',adli:'D',oth:'หมวด 5.2 | 7.3ก(1) | 7.4-5',intg:'หมวด 5.2 (ความผูกพัน): IDP สร้าง Engagement',ans:'บุคลากรรับรู้ ≥ 80%',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+// ─── Phase 4: Q4 ก.ค.–ก.ย. ───
+{id:38,ph:'4',sm:5,t:'[ก.ค.] จัด SAR EdPEx ประจำปีและส่งรับการตรวจประเมิน',w:'มิ.ย.–ก.ค.',own:'คณบดี + ทีมบริหาร + งานประกันคุณภาพ',freq:'1 ครั้ง/ปี',how:'1) รวบรวมเนื้อหา SAR ทุกหมวด\n2) ทบทวนและ peer review ภายใน\n3) ส่ง SAR + เข้ารับการตรวจประเมิน\n4) รับ Feedback Report',out:'คะแนน EdPEx เพิ่มจาก 221 → ≥ 300 ปี 2571',wh:'2.2ก(1)',adli:'L',oth:'7.4-7 | หมวด 7',intg:'หมวด 7: ผลลัพธ์ทุกหมวดเป็นหลักฐานสนับสนุน SAR',ans:'EdPEx Band 3 ≥ 300 ปี 2571',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:39,ph:'4',sm:3,t:'[เม.ย.–ก.ย.] ทบทวน KPI กึ่งปี วิเคราะห์ Gap ปรับแผนระหว่างปีหากจำเป็น',w:'เม.ย.–พ.ค. + ก.ย.',own:'คยภ. + งานนโยบายและแผน',freq:'2 ครั้ง/ปี',how:'1) ดึงข้อมูล KPI จาก Dashboard เทียบกับเป้าหมาย\n2) วิเคราะห์ Gap และหาสาเหตุ จำแนก ▲/=/▼\n3) ประเมินระดับความเร่งด่วน (ฉุกเฉิน/เร่งด่วน/ปกติ)\n4) เสนอผู้บริหารพิจารณาปรับแผน (2.2ข)',out:'รายงาน Gap Analysis + แผนแก้ไข',wh:'2.2ก(6) | 2.2ข',adli:'L, I',oth:'หมวด 4 (BSC) | ตาราง 2.2-1',intg:'หมวด 4 (4.1-1): BSC Dashboard เป็นเครื่องมือหลัก',ans:'รายงาน Mid-Year Review',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:40,ph:'4',sm:6,t:'[ก.ค.–ส.ค.] [D: ตาราง 2.2ก(6)] จัดทำ/ปรับแผนปฏิบัติการใหม่เมื่อ Gap สูงกว่าคู่เทียบ',w:'ก.ค.–ส.ค.',own:'ทีมบริหาร + ผู้รับผิดชอบ KPI',freq:'ตามสถานการณ์ (อย่างน้อย 1 ครั้ง/ปี)',how:'1) วิเคราะห์ว่า Gap มาจาก: การดำเนินการไม่สอดคล้อง vs วัตถุประสงค์ไม่ตรงบริบท\n2) หาก Gap จากการดำเนินการ: ปรับแผนปฏิบัติการหน่วยงาน\n3) หาก Gap จากวัตถุประสงค์: เสนอทบทวนในรอบถัดไป\n4) นำแผนปรับปรุงสู่ปฏิบัติผ่าน 2.2ข',out:'แผนปฏิบัติการปรับปรุง + เหตุผลชัดเจน',wh:'2.2ก(6)',adli:'D',oth:'2.2ข | หมวด 4 (BSC)',intg:'2.2ข: กระบวนการปรับแผนระดับ 2 (เร่งด่วน)\nหมวด 4: BSC Dashboard ติดตามผลแผนใหม่',ans:'แผนปรับปรุงพร้อมปฏิบัติ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:41,ph:'4',sm:7,t:'[ส.ค.–ก.ย.] รวบรวม Input รอบถัดไป (Feedback + KPI + Lesson Learned) ก่อน 30 ก.ย.',w:'ส.ค.–ก.ย.',own:'งานนโยบายและแผน + ทีมบริหาร',freq:'1 ครั้ง/ปี (เสร็จก่อน 30 ก.ย.)',how:'1) รวบรวม Feedback Report EdPEx และ WFME\n2) สรุปผล KPI ประจำปีเทียบกับเป้าหมาย\n3) บันทึก Lesson Learned ตลอดปี\n4) จัดทำ Input Package สำหรับสัมมนาปีถัดไป',out:'Input Package สำหรับวงจรวางแผนปีถัดไป',wh:'2.1ก(1)',adli:'L, I',oth:'ตาราง 2.1-1 | 2.1ก(2)',intg:'2.1ก(1) ขั้นตอน 7: ป้อนกลับวงจรการวางแผน',ans:'Input Package ปีถัดไปพร้อมใช้',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+// ─── Phase 5: Ongoing ───
+{id:42,ph:'5',sm:-1,t:'[Ongoing] ประชุมรายเดือนติดตาม KPI Dashboard 4 สี รายงานต่อผู้บริหาร',w:'ทุกเดือน',own:'คยภ. + งานนโยบายและแผน',freq:'12 ครั้ง/ปี',how:'1) ดึงข้อมูล KPI ล่าสุดจาก Dashboard\n2) รายงานสถานะ 4 สีต่อผู้บริหาร\n3) KPI สีส้ม/แดง: ผู้รับผิดชอบอธิบายสาเหตุ + แผนแก้ไข\n4) บันทึกรายงาน',out:'รายงาน KPI รายเดือน + Dashboard ใช้งานจริง',wh:'2.2ก(5) | 2.2ข',adli:'D',oth:'หมวด 4 (4.1-1) | ตาราง 2.2-1 | 7.5-20',intg:'หมวด 4 (4.1-1): BSC Dashboard เป็น Infrastructure',ans:'Dashboard ใช้งานต่อเนื่อง',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:43,ph:'5',sm:-1,t:'[Ongoing] รายงาน CFO รายเดือน: EDBA, การเบิกจ่าย, รายได้แต่ละ Segment',w:'ทุกเดือน',own:'ผอ.รพ. + คณบดี + งานการเงิน',freq:'12 ครั้ง/ปี',how:'1) จัดทำรายงานการเงินแยก 2 พันธกิจ\n2) ติดตาม EDBA เทียบเป้าหมาย\n3) วิเคราะห์รายได้รายกลุ่ม Segment\n4) เสนอผู้บริหารพิจารณา',out:'รายงานการเงินรายเดือน + ฐานะมั่นคง',wh:'2.2ก(3)',adli:'D',oth:'7.5-9 | 7.5-19 | 6.2ค(3)',intg:'7.5-9: EDBA ติดตามรายเดือน',ans:'ฐานะการเงินมั่นคง',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:44,ph:'5',sm:-1,t:'[Ongoing] Walk & Talk, Small Group Listening รับสัญญาณปัญหาจากผู้ปฏิบัติ',w:'ทุก 1–2 เดือน',own:'คณบดี + รองคณบดี + หัวหน้าหน่วยงาน',freq:'6–12 ครั้ง/ปี',how:'1) คณบดีเดินพบปะบุคลากรโดยตรง\n2) จัด Small Group Listening กลุ่ม 5-10 คน\n3) รับฟัง Pain Point ที่ไม่สะดวกพูดในที่ประชุมใหญ่\n4) บันทึกและนำไปปรับแผน (2.2ข)',out:'สัญญาณปัญหาจากผู้ปฏิบัติ + แผนแก้ไข',wh:'2.2ข',adli:'D, L',oth:'หมวด 5.2 | 7.4-5',intg:'หมวด 5.2 (ความผูกพัน): Walk & Talk สร้าง Engagement',ans:'สัญญาณปัญหาจากผู้ปฏิบัติ',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:45,ph:'5',sm:-1,t:'[Ongoing] [I: 2.2ข] บูรณาการข้อมูลจากการปรับแผนเข้าสู่วงจรการวางแผนถัดไปอย่างเป็นระบบ',w:'ทุกครั้งที่ปรับแผน',own:'งานนโยบายและแผน + ทีมบริหาร',freq:'ตามสถานการณ์',how:'1) ทุกครั้งที่ปรับแผน 2.2ข บันทึก Lesson Learned\n2) เชื่อมผลการปรับแผนกับ: หมวด 4 (BSC), หมวด 5 (บุคลากร), 2.2ก(3) (ทรัพยากร)\n3) ป้อนกลับข้อมูลการปรับแผนเข้าสู่ 2.1ก(1) ขั้นตอน 7\n4) สร้างวงจรการเรียนรู้ที่ต่อเนื่อง',out:'Lesson Learned บูรณาการครบ + วงจรการเรียนรู้ต่อเนื่อง',wh:'2.2ข',adli:'I',oth:'หมวด 4 | หมวด 5 | 2.2ก(3) | 2.1ก(1)',intg:'หมวด 4: BSC Dashboard ติดตามผลแผนใหม่\nหมวด 5: กรณีปรับแผนกระทบบุคลากร\n2.2ก(3): ทรัพยากรรองรับแผนใหม่',ans:'วงจรการเรียนรู้ต่อเนื่อง',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:46,ph:'5',sm:-1,t:'[Ongoing] ประชุมคณะกรรมการประจำคณะ (CPIRD + ศูนย์แพทย์ฯ) ทุก 2 เดือน',w:'ทุก 2 เดือน',own:'คณบดี + CPIRD + ศูนย์แพทย์ฯ',freq:'6 ครั้ง/ปี',how:'1) แจ้งวาระประชุมล่วงหน้า\n2) รายงานความก้าวหน้าแผนการศึกษาชั้นคลินิก\n3) หารือประเด็นที่กระทบ WFME\n4) รับฟังข้อเสนอแนะ',out:'บันทึกประชุม + D ของ ADLI ผ่านคู่ความร่วมมือ',wh:'2.2ก(2)',adli:'D',oth:'ตาราง P.1-10 | 7.1-5',intg:'ตาราง P.1-10: ช่องทางสื่อสารกับ CPIRD',ans:'บันทึกประชุม ครบ 6 ครั้ง/ปี',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+// ─── Phase 6: ระยะยาว 4 ปี ───
+{id:47,ph:'6',sm:-1,t:'[4 ปี] WFME Gap Action Plan รายข้อ (51→≤20 ข้อ) เป้าหมายปี 2572',w:'2568–2572',own:'รองคณบดีวิชาการ',freq:'ทบทวนรายปี',how:'1) วิเคราะห์ 51 ข้อพัฒนาจาก WFME 2564 รายข้อ\n2) จัดกลุ่มตามความสำคัญ\n3) กำหนด Action Plan รายข้อ พร้อมผู้รับผิดชอบ\n4) ติดตามรายไตรมาส',out:'WFME ข้อพัฒนาลดจาก 51 → ≤ 20 ข้อ ปี 2572',wh:'2.2ก(1)',adli:'A, D, L',oth:'7.4-7 | 7.1-5',intg:'7.4-7: ผลการตรวจประเมินภายนอก',ans:'WFME ≤ 20 ข้อพัฒนา ปี 2572',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:48,ph:'6',sm:-1,t:'[4 ปี] อาจารย์วิจัย 20%→60%(2570)→80%(2572) ผ่าน Research Ecosystem',w:'2568–2572',own:'รองคณบดีวิจัยฯ',freq:'ติดตามรายปี',how:'1) ติดตามสัดส่วนอาจารย์วิจัยรายไตรมาส\n2) Research Clinic ช่วยอาจารย์ที่ไม่เคยทำวิจัย\n3) Safe to Fail Environment ไม่กดดัน\n4) IDP เชื่อมกับเป้าวิจัยส่วนตัว',out:'อาจารย์วิจัย ≥ 80% + Q1/Q2 ≥ 50% ปี 2572',wh:'2.2ก(1)',adli:'A, D, L',oth:'7.1-11, 7.1-23–25 | 4.2ค',intg:'4.2ค: Research Ecosystem เป็น Intelligent Risk ที่คุ้มเสี่ยง',ans:'อาจารย์วิจัย 80% ปี 2572',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:49,ph:'6',sm:-1,t:'[4 ปี] ขยายรับนิสิตแพทย์ 68→80 คน/ปี เป้าหมายปี 2571',w:'เป้าหมาย ปี 2571',own:'คณบดี + รองคณบดีวิชาการ',freq:'1 ครั้ง (เมื่อเงื่อนไขพร้อม)',how:'เงื่อนไข: รพ. ≥ 300 เตียง + อาจารย์เพียงพอ\n1) ยื่นขออนุมัติ กสพท.\n2) ยืนยันความพร้อมสถาบันฝึก',out:'นิสิตรับได้ 80 คน/ปี ปี 2571',wh:'2.2ก(1) | 2.1ข(1)',adli:'D',oth:'ตาราง P.2-1 | 5.1-2',intg:'ตาราง 5.1-2: ต้องมีอาจารย์เพียงพอก่อนขยาย',ans:'รับนิสิต 80 คน/ปี ปี 2571',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:50,ph:'6',sm:-1,t:'[4 ปี] ขยายโรงพยาบาล 60→300 เตียง + HA ขั้น 3 ต่อเนื่อง เป้าหมายปี 2572',w:'เป้าหมาย ปี 2572',own:'คณบดี + ผอ.รพ.',freq:'โครงการ 4 ปี',how:'1) จัดทำแผนขยายโครงสร้างพื้นฐาน\n2) ขอจัดสรรงบประมาณแผ่นดิน\n3) ดำเนินการก่อสร้างและจัดหาบุคลากร',out:'รพ. ≥ 300 เตียง + ผ่าน HA ขั้น 3',wh:'2.2ก(1) | 2.1ข(1)',adli:'D',oth:'7.5-12–14 | OP P.2 | หมวด 6',intg:'OP P.2: โครงสร้างพื้นฐานโรงพยาบาล',ans:'รพ. 300 เตียง + HA ขั้น 3',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:51,ph:'6',sm:-1,t:'[4 ปี] EdPEx ≥ 300 คะแนน (Band 3) ภายในปี 2571 — Priority 1',w:'เป้าหมาย ปี 2571',own:'คณบดี + ทีมบริหาร',freq:'ทบทวนรายปี',how:'1) พัฒนาระบบบริหารตามเกณฑ์ EdPEx ทุกหมวดต่อเนื่อง\n2) ทุกหมวด SAR ผ่าน ADLI ≥ ระดับ D\n3) Submit SAR ทุกปี รับ Feedback ปรับปรุง',out:'EdPEx Band 3 ≥ 300 คะแนน ปี 2571',wh:'2.2ก(1)',adli:'A, D, L, I',oth:'7.4-7 | ทุกหมวด',intg:'EdPEx เป็น Priority 1 บูรณาการกับทุกหมวด',ans:'EdPEx Band 3 ≥ 300 คะแนน',ug:true,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+{id:52,ph:'6',sm:-1,t:'[4 ปี] Social Innovation Maeka Model ขยายสู่ ≥ 5 ชุมชน ฐานข้อมูล ≥ 1,000 ราย',w:'2569–2572',own:'รองคณบดีวิจัยฯ + ทีม Maeka',freq:'ขยายปีละ 1–2 ชุมชน',how:'1) ประเมินผล Pilot ปีแรก\n2) ขยาย AI Platform สู่ชุมชนใกล้เคียง\n3) บูรณาการกับงานวิจัยและการสอนนิสิต',out:'≥ 5 ชุมชน + ฐานข้อมูลสุขภาพ ≥ 1,000 ราย',wh:'2.2ก(1)',adli:'D, L',oth:'7.4-16, 7.4-17 | หมวด 1',intg:'หมวด 1 (1.2): ความรับผิดชอบต่อสังคม',ans:'5 ชุมชน + 1,000 รายในฐานข้อมูล',ug:false,dn:false,nt:'',pg:0,imgs:[],docs:[],by:'system'},
+];
+
+// ── STATE ──
+let D = [];
+let F = {st:'all', s2:'all', mv:'all', ow:'all', mo:'all'};
+let SEL_MODE = false;
+let SEL_IDS = new Set();
+let OWNERS = ['คณบดี','ทีมบริหาร','รองคณบดีวิชาการ','รองคณบดีวิจัยฯ','รองคณบดีฝ่ายบริหาร','ผอ.รพ.','งานนโยบายและแผน','งาน HRD','คยภ.','CPIRD + ศูนย์แพทย์ฯ'];
+let OW_Q = '';
+let DID = null, NID = 60, ST = null;
+let GAS_URL = localStorage.getItem('gas_url') || GAS;
+
+// ── STEP 1: SYNCHRONOUS INIT ──────────────────────────────────────────────
+// DEF is always the base. localStorage only stores USER EDITS (done/note/prog).
+// Old keys from previous versions are cleared to avoid stale data.
+(function syncInit() {
+  // Clear all old localStorage keys from previous app versions
+  ['epx2','epx3','edpex_v2','edpex_items','edpex_c'].forEach(k => {
+    try { localStorage.removeItem(k); } catch(e){}
+  });
+
+  // 1. Start from DEF — always 52 items guaranteed
+  D = DEF.map(x => Object.assign({}, x, {imgs:[], docs:[]}));
+
+  // 2. Restore only user-edited fields from current LS key
+  try {
+    const sv = localStorage.getItem(LS);
+    if (sv) {
+      const saved = JSON.parse(sv);
+      // saved should be array of {id, dn, nt, pg, imgs, docs, by, own_edit}
+      saved.forEach(li => {
+        if (!li || !li.id) return;
+        const idx = D.findIndex(d => d.id == li.id);
+        if (idx >= 0) {
+          if (li.dn === true || li.dn === false) D[idx].dn = li.dn;
+          if (li.nt) D[idx].nt = li.nt;
+          if (li.result) D[idx].result = li.result;
+          if (li.review) D[idx].review = li.review;
+          if (li.pg > 0) D[idx].pg = li.pg;
+          if (li.sm !== undefined && li.sm !== null) D[idx].sm = li.sm;
+          if (Array.isArray(li.months)) D[idx].months = li.months;
+          if (Array.isArray(li.imgs) && li.imgs.length) D[idx].imgs = li.imgs;
+          if (Array.isArray(li.docs) && li.docs.length) D[idx].docs = li.docs;
+        } else if (li.by === 'manual' && li.t) {
+          // Re-add manual items user created
+          D.push(Object.assign({imgs:[], docs:[]}, li));
+        }
+      });
+    }
+  } catch(e) { console.warn('LS restore error (ignored):', e.message); }
+
+  // 3. Restore owner filter settings
+  try {
+    const ov = localStorage.getItem(LS + '_ow');
+    if (ov) OWNERS = JSON.parse(ov);
+  } catch(e) {}
+
+  NID = Math.max(...D.map(x => +x.id || 0), 55) + 1;
+})();
+
+// ── STEP 2: BUILD UI — synchronous ────────────────────────────────────────
+function buildUI() {
+
+  document.getElementById('s2-f').innerHTML = S2.map(s =>
+    `<button class="fb" onclick="sf('s2','${encodeS(s)}')"><span class="fd" style="background:var(--pu)"></span><span class="fl">${s}</span></button>`
+  ).join('');
+  // Month filter in sidebar
+  document.getElementById('mo-f').innerHTML = MONTHS.map((m, i) =>
+    `<button class="fb" onclick="sf('mo','${i}')"><span class="fd" style="background:var(--tl)"></span><span class="fl">${m} ${MONTHS_FULL[i]}</span><span class="fn" id="mc${i}">0</span></button>`
+  ).join('') +
+  `<button class="fb" onclick="sf('mo','-1')"><span class="fd" style="background:#8b90a8"></span><span class="fl">ต่อเนื่อง/ระยะยาว</span><span class="fn" id="mc-1">0</span></button>`;
+  // Month grid in drawer
+  document.getElementById('dr-mo-grid').innerHTML = MONTHS.map((m, i) =>
+    `<div class="mo-opt" id="mopt${i}" onclick="toggleMonth(${i})">${m}<br><span style="font-size:8px">${MONTHS_FULL[i].slice(0,3)}</span></div>`
+  ).join('');
+  // a-ph removed (now uses a-sm dropdown)
+  buildOwFlt();
+}
+function encodeS(s){return s.replace(/\(/g,'\\(').replace(/\)/g,'\\)');}
+
+function buildOwFlt() {
+  const q = OW_Q.toLowerCase();
+  const list = OWNERS.filter(o => !q || o.toLowerCase().includes(q));
+  document.getElementById('ow-f').innerHTML = list.map(o =>
+    `<button class="fb${F.ow===o?' on':''}" onclick="sf('ow','${o.replace(/'/g,"\\'")}')"><span class="fd" style="background:var(--bl)"></span><span class="fl">${esc(o)}</span><span class="fn">${D.filter(x=>(x.own||'').includes(o)).length}</span></button>`
+  ).join('');
+}
+function sfOwn(v){OW_Q=v;buildOwFlt();}
+
+// ── STEP 3: RENDER — synchronous ──────────────────────────────────────────
+function render() {
+  const q = (document.getElementById('qi').value || '').toLowerCase().trim();
+  const tot = D.length, dn = D.filter(x => x.dn).length, td = tot - dn;
+  const ug = D.filter(x => x.ug && !x.dn).length, nm = D.filter(x => !x.ug).length;
+
+  document.getElementById('na').textContent = tot;
+  document.getElementById('nt').textContent = td;
+  document.getElementById('nd').textContent = dn;
+  document.getElementById('nu').textContent = ug;
+  document.getElementById('nn').textContent = nm;
+  [1,3,4,5,6,7].forEach(m => { const el = document.getElementById('m'+m); if(el) el.textContent = D.filter(x => (x.oth||'').includes('หมวด '+m)).length; });
+  // Month counts (by sm = start month)
+  MONTHS.forEach((m, i) => {
+    const el = document.getElementById('mc'+i);
+    if (el) el.textContent = D.filter(x => x.sm === i).length;
+  });
+  const elX = document.getElementById('mc-1');
+  if (elX) elX.textContent = D.filter(x => x.sm === -1 || x.sm === undefined || x.sm === null).length;
+
+  const pct = tot ? Math.round(dn/tot*100) : 0;
+  document.getElementById('ovp').style.width = pct + '%';
+  document.getElementById('ovl').textContent = dn + '/' + tot;
+  document.getElementById('ovpc').textContent = pct + '%';
+  document.getElementById('tbt').textContent = 'กิจกรรมทั้งหมด (' + tot + ' รายการ)';
+
+  const fi = D.filter(it => {
+    if (F.st === 'todo' && it.dn) return false;
+    if (F.st === 'done' && !it.dn) return false;
+    if (F.st === 'urgent' && (!it.ug || it.dn)) return false;
+    if (F.st === 'normal' && it.ug) return false;
+    if (F.s2 !== 'all' && !(it.wh||'').includes(F.s2)) return false;
+    if (F.mv !== 'all' && !(it.oth||'').includes('หมวด '+F.mv)) return false;
+    if (F.ow !== 'all' && !(it.own||'').includes(F.ow)) return false;
+    if (F.mo !== 'all' && String(it.sm) !== String(F.mo)) return false;
+    if (q && !it.t.toLowerCase().includes(q) && !(it.wh||'').includes(q) && !(it.own||'').toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('sr').innerHTML = `
+    <div class="sc bl" onclick="sf('st','all')"><div class="sn">${tot}</div><div class="sl">กิจกรรมทั้งหมด</div></div>
+    <div class="sc gn" onclick="sf('st','done')"><div class="sn">${dn}</div><div class="sl">ทำแล้ว ✓</div></div>
+    <div class="sc am" onclick="sf('st','todo')"><div class="sn">${td}</div><div class="sl">ค้างอยู่</div></div>
+    <div class="sc rd" onclick="sf('st','urgent')"><div class="sn">${ug}</div><div class="sl">สำคัญ-เร่งด่วน</div></div>`;
+
+  // ── Group by sm: fiscal year order (ต.ค.=9 first, then 10,11,0..8, then -1)
+  const FISCAL_ORDER = [9,10,11,0,1,2,3,4,5,6,7,8,-1];
+  const MO_COLORS = ['#3b82f6','#6366f1','#8b5cf6','#a855f7','#ec4899','#14b8a6','#22c55e','#f59e0b','#f97316','#ef4444','#e11d48','#6b7280'];
+  const MO_LABEL_FULL = {
+    0:'มกราคม',1:'กุมภาพันธ์',2:'มีนาคม',3:'เมษายน',4:'พฤษภาคม',5:'มิถุนายน',
+    6:'กรกฎาคม',7:'สิงหาคม',8:'กันยายน',9:'ตุลาคม',10:'พฤศจิกายน',11:'ธันวาคม'
+  };
+  const gr = {};
+  FISCAL_ORDER.forEach(m => gr[m] = []);
+  fi.forEach(it => {
+    const key = (it.sm !== undefined && it.sm !== null) ? it.sm : -1;
+    if (!gr[key]) gr[key] = [];
+    gr[key].push(it);
+  });
+  const ls = document.getElementById('ls');
+  ls.className = SEL_MODE ? 'sel-mode' : '';
+
+  let html = '';
+  FISCAL_ORDER.forEach(m => {
+    const gi = gr[m] || []; if (!gi.length) return;
+    const gd = gi.filter(x => x.dn).length, gp = Math.round(gd/gi.length*100);
+    const col = m === -1 ? '#8b90a8' : MO_COLORS[m];
+    const label = m === -1 ? 'ต่อเนื่อง / ระยะยาว' : MONTHS_FULL[m];
+    const groupId = m === -1 ? 'pgX' : 'pgM'+m;
+    html += `<div class="pg" id="${groupId}">
+      <div class="ph" onclick="tph('${groupId}')">
+        <span class="ph-d" style="background:${col}"></span>
+        <span class="ph-t">${label}</span>
+        <span class="ph-n">${gi.length} รายการ</span>
+        <span class="ph-p" style="background:${col}22;color:${col}">${gp}%</span>
+        <span class="ph-c">▼</span>
+      </div>
+      <div class="ph-pb"><div class="ph-pf" style="width:${gp}%;background:${col}"></div></div>
+      <div class="piw">${gi.map(rIt).join('')}</div>
+    </div>`;
+  });
+  ls.innerHTML = html || `<div style="text-align:center;padding:40px;color:var(--tx3);font-size:12px">🔍 ไม่พบกิจกรรมที่ตรงกับตัวกรอง</div>`;
+  updateSelBar();
+}
+
+function rIt(it) {
+  const dc = (it.docs||[]).length, ic = (it.imgs||[]).length;
+  const owners = it.own ? it.own.split(',').map(s => s.trim()).filter(Boolean) : [];
+  const ownerTag = owners.length > 0 ? `<span class="tg to">👤 ${esc(owners[0])}${owners.length>1?' +'+(owners.length-1):''}</span>` : '';
+  const smVal = (it.sm !== undefined && it.sm !== null) ? it.sm : -1;
+  const moTag = smVal >= 0 ? `<span class="tg tw">📅 ${MONTHS[smVal]} ${MONTHS_FULL[smVal]}</span>` : `<span class="tg to">📅 ต่อเนื่อง</span>`;
+  const isSel = SEL_IDS.has(it.id);
+  return `<div class="it${it.dn?' dn':''}${isSel?' sel-it':''}" onclick="${SEL_MODE?`toggleSelItem(${it.id},event)`:`opDr(${it.id})`}" style="${isSel?'background:rgba(108,99,255,.1)':''}">
+    <input type="checkbox" class="it-sel" ${isSel?'checked':''} onclick="toggleSelItem(${it.id},event)">
+    <div class="ck${it.dn?' on':''}" onclick="${SEL_MODE?'event.stopPropagation()':''}tgDn(${it.id},event)"></div>
+    <div class="ib">
+      <div class="ith"><span class="itt">${esc(it.t)}</span>
+        <div class="ias">
+          <button class="ia" onclick="opDr(${it.id},event)">📋</button>
+          <button class="ia dl" onclick="delI(${it.id},event)">🗑</button>
+        </div>
+      </div>
+      <div class="itg">
+        ${moTag}
+        ${ownerTag}
+        ${it.wh ? `<span class="tg tq">📌 ${esc(it.wh)}</span>` : ''}
+        ${it.adli ? `<span class="tg ts">ADLI: ${esc(it.adli)}</span>` : ''}
+        ${it.ug ? `<span class="tg tu">⚡ เร่งด่วน</span>` : ''}
+        ${it.by==='manual' ? `<span class="tg tm">Manual</span>` : ''}
+        ${it.result ? `<span class="tg ta">📊 ผลดำเนินงาน</span>` : ''}
+        ${it.review ? `<span class="tg ts">🔄 ผลทบทวน</span>` : ''}
+        ${dc ? `<span class="tg to">📎${dc}</span>` : ''}
+        ${ic ? `<span class="tg to">🖼${ic}</span>` : ''}
+      </div>
+      ${it.pg > 0 ? `<div class="it-pg"><span>${it.pg}%</span><div class="ipb"><div class="ipf" style="width:${it.pg}%"></div></div></div>` : ''}
+      ${it.nt ? `<div class="itn">📝 ${esc(it.nt)}</div>` : ''}
+    </div>
+  </div>`;
+}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+
+// ── FILTERS ────────────────────────────────────────────────────────────────
+function sf(k,v){
+  F[k]=v;
+  document.querySelectorAll(`[onclick*="sf('${k}'"]`).forEach(b=>b.classList.remove('on'));
+  const b=document.querySelector(`[onclick="sf('${k}','${v}')"]`);if(b)b.classList.add('on');
+  render();
+  if(typeof updateBnav==='function')updateBnav();
+}
+
+// ── DRAWER ─────────────────────────────────────────────────────────────────
+let DR_OWNERS_SEL = [];
+let DR_MONTHS_SEL = [];
+
+function opDr(id, e) {
+  if (e) e.stopPropagation();
+  const it = D.find(x => x.id == id); if (!it) return;
+  DID = id;
+
+  // ── ชื่อกิจกรรม: textarea แก้ไขได้ ──
+  const tEl = document.getElementById('dr-title');
+  tEl.value = it.t || '';
+  tEl.readOnly = false;
+  setTimeout(() => { tEl.style.height = 'auto'; tEl.style.height = tEl.scrollHeight + 'px'; }, 10);
+
+  // ── เดือนเริ่มต้น ──
+  document.getElementById('dr-sm').value = (it.sm !== undefined && it.sm !== null) ? String(it.sm) : '-1';
+
+  // ── ผู้รับผิดชอบ multiselect ──
+  DR_OWNERS_SEL = it.own ? it.own.split(',').map(s => s.trim()).filter(Boolean) : [];
+  document.getElementById('dr-own-drop').style.display = 'none';
+  renderOwnTags();
+
+  // ── เดือนที่จัดกิจกรรม ──
+  DR_MONTHS_SEL = Array.isArray(it.months) ? [...it.months] : [];
+  document.getElementById('dr-mo-drop').style.display = 'none';
+  renderMoTags();
+  updateMoGrid();
+
+  // ── ข้อมูลอื่น ──
+  document.getElementById('dr-freq').value = it.freq || '';
+  document.getElementById('dr-how').value = it.how || '';
+  document.getElementById('dr-out').value = it.out || '';
+  document.getElementById('dr-what').value = it.wh || '';
+  document.getElementById('dr-adli').value = it.adli || '';
+  document.getElementById('dr-oth').value = it.oth || '';
+  document.getElementById('dr-intg').value = it.intg || '';
+  document.getElementById('dr-ans').value = it.ans || '';
+  document.getElementById('dr-note').value = it.nt || '';
+  document.getElementById('dr-result').value = it.result || '';
+  document.getElementById('dr-review').value = it.review || '';
+  document.getElementById('dr-prog').value = it.pg || 0;
+  document.getElementById('dr-pv').textContent = (it.pg || 0) + '%';
+  document.getElementById('dr-dn').checked = !!it.dn;
+  document.getElementById('dr-ug').checked = !!it.ug;
+
+  rDrTags(it); rDrImgs(it); rDrDocs(it);
+  document.getElementById('dov').classList.add('sh');
+  document.getElementById('dr').classList.add('sh');
+  if(window.innerWidth<=900)closeSb();
+}
+
+// เปลี่ยนเดือนเริ่มต้น → เรียงกลุ่มใหม่ทันที
+function drSmChange(val) {
+  if (DID === null) return;
+  const it = D.find(x => x.id == DID); if (!it) return;
+  it.sm = +val;
+  rDrTags(it);
+  svL(); schSync();
+  render();
+  const lbl = val == -1 ? 'ต่อเนื่อง/ระยะยาว' : (MONTHS_FULL[+val] || val);
+  showT('if', 'ย้ายไปเดือน ' + lbl);
+}
+
+function renderOwnTags() {
+  const wrap = document.getElementById('dr-own-tags');
+  if (DR_OWNERS_SEL.length === 0) {
+    wrap.innerHTML = `<span style="color:var(--tx3);font-size:10px">คลิกเพื่อเลือกผู้รับผิดชอบ...</span>`;
+  } else {
+    wrap.innerHTML = DR_OWNERS_SEL.map(o =>
+      `<span class="own-tag" onclick="removeOwnerSel('${o.replace(/'/g, "\\'")}');event.stopPropagation()">👤 ${esc(o)} <span class="ot-x">✕</span></span>`
+    ).join('');
+  }
+}
+
+function toggleOwnDrop() {
+  const d = document.getElementById('dr-own-drop');
+  const isOpen = d.style.display !== 'none';
+  d.style.display = isOpen ? 'none' : 'block';
+  if (!isOpen) {
+    document.getElementById('dr-own-search').value = '';
+    filterOwnDrop('');
+    setTimeout(() => document.getElementById('dr-own-search').focus(), 50);
+  }
+}
+
+function filterOwnDrop(q) {
+  const filtered = OWNERS.filter(o => !q || o.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('dr-own-list').innerHTML = filtered.map(o => {
+    const sel = DR_OWNERS_SEL.includes(o);
+    return `<div class="own-opt${sel ? ' sel' : ''}" onclick="toggleOwnerSel('${o.replace(/'/g, "\\'")}');event.stopPropagation()">
+      <div class="oo-ck${sel ? ' on' : ''}"></div>
+      <span>${esc(o)}</span>
+    </div>`;
+  }).join('') + (filtered.length === 0 ? `<div style="font-size:10px;color:var(--tx3);padding:5px">ไม่พบ — เพิ่มด้านล่างได้</div>` : '');
+}
+
+function toggleOwnerSel(name) {
+  const idx = DR_OWNERS_SEL.indexOf(name);
+  if (idx >= 0) DR_OWNERS_SEL.splice(idx, 1);
+  else DR_OWNERS_SEL.push(name);
+  renderOwnTags();
+  filterOwnDrop(document.getElementById('dr-own-search').value || '');
+  drs();
+}
+
+function removeOwnerSel(name) {
+  DR_OWNERS_SEL = DR_OWNERS_SEL.filter(o => o !== name);
+  renderOwnTags();
+  drs();
+}
+
+function addOwnFromDrop() {
+  const v = document.getElementById('dr-own-new').value.trim();
+  if (!v) return;
+  if (!OWNERS.includes(v)) { OWNERS.push(v); svOwners(); buildOwFlt(); }
+  if (!DR_OWNERS_SEL.includes(v)) DR_OWNERS_SEL.push(v);
+  document.getElementById('dr-own-new').value = '';
+  renderOwnTags();
+  filterOwnDrop('');
+  drs();
+  showT('ok', 'เพิ่ม ' + v + ' แล้ว');
+}
+
+// ── MONTH MULTISELECT ──────────────────────────────────────────────────────
+function toggleMoDrop() {
+  const d = document.getElementById('dr-mo-drop');
+  d.style.display = d.style.display !== 'none' ? 'none' : 'block';
+}
+function renderMoTags() {
+  const wrap = document.getElementById('dr-mo-tags');
+  if (DR_MONTHS_SEL.length === 0) {
+    wrap.innerHTML = `<span class="mo-tag ph">คลิกเพื่อเลือกเดือน...</span>`;
+  } else {
+    const sorted = [...DR_MONTHS_SEL].sort((a,b)=>a-b);
+    wrap.innerHTML = sorted.map(i =>
+      `<span class="mo-tag">📅 ${MONTHS[i]}<span class="mx" onclick="rmMonth(${i});event.stopPropagation()"> ✕</span></span>`
+    ).join('');
+  }
+}
+function updateMoGrid() {
+  MONTHS.forEach((m, i) => {
+    const el = document.getElementById('mopt' + i);
+    if (el) el.className = 'mo-opt' + (DR_MONTHS_SEL.includes(i) ? ' sel' : '');
+  });
+}
+function toggleMonth(i) {
+  const idx = DR_MONTHS_SEL.indexOf(i);
+  if (idx >= 0) DR_MONTHS_SEL.splice(idx, 1);
+  else DR_MONTHS_SEL.push(i);
+  renderMoTags(); updateMoGrid(); drs();
+}
+function rmMonth(i) {
+  DR_MONTHS_SEL = DR_MONTHS_SEL.filter(x => x !== i);
+  renderMoTags(); updateMoGrid(); drs();
+}
+function moSelAll() {
+  DR_MONTHS_SEL = MONTHS.map((_, i) => i);
+  renderMoTags(); updateMoGrid(); drs();
+}
+function moSelNone() {
+  DR_MONTHS_SEL = [];
+  renderMoTags(); updateMoGrid(); drs();
+}
+
+// ── SELECTION MODE ─────────────────────────────────────────────────────────
+function toggleSelMode() {
+  SEL_MODE = !SEL_MODE;
+  SEL_IDS.clear();
+  const btn = document.getElementById('sel-mode-btn');
+  btn.textContent = SEL_MODE ? '✕ ออกจากโหมดเลือก' : '☑ เลือก/Export';
+  btn.style.background = SEL_MODE ? 'rgba(168,85,247,.15)' : '';
+  render();
+  showT(SEL_MODE ? 'if' : 'ok', SEL_MODE ? 'โหมดเลือก: คลิกกิจกรรมเพื่อเลือก' : 'ออกจากโหมดเลือกแล้ว');
+}
+function toggleSelItem(id, e) {
+  if (e) e.stopPropagation();
+  if (!SEL_MODE) return;
+  if (SEL_IDS.has(id)) SEL_IDS.delete(id);
+  else SEL_IDS.add(id);
+  updateSelBar();
+  render();
+}
+function updateSelBar() {
+  const bar = document.getElementById('sel-bar');
+  const ct = document.getElementById('sel-ct');
+  if (SEL_MODE) {
+    bar.classList.add('sh');
+    ct.textContent = SEL_IDS.size + ' รายการที่เลือก';
+  } else {
+    bar.classList.remove('sh');
+  }
+}
+function selAll() {
+  D.forEach(it => SEL_IDS.add(it.id));
+  updateSelBar(); render();
+}
+function selNone() {
+  SEL_IDS.clear();
+  updateSelBar(); render();
+}
+function getSelItems() {
+  return SEL_IDS.size > 0 ? D.filter(x => SEL_IDS.has(x.id)) : D;
+}
+function exportSelected() {
+  const items = getSelItems();
+  if (!items.length) { showT('er', 'ไม่มีกิจกรรมที่เลือก'); return; }
+  printItems(items);
+}
+function exportSelectedJSON() {
+  const items = getSelItems();
+  if (!items.length) { showT('er', 'ไม่มีกิจกรรมที่เลือก'); return; }
+  const blob = new Blob([JSON.stringify(items, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'edpex_activities_' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  showT('ok', 'Export JSON แล้ว ' + items.length + ' รายการ');
+}
+function rDrTags(it) {
+  const sm = (it.sm !== undefined && it.sm !== null) ? it.sm : -1;
+  const moColors = ['#3b82f6','#6366f1','#8b5cf6','#a855f7','#ec4899','#14b8a6','#22c55e','#f59e0b','#f97316','#ef4444','#e11d48','#6b7280'];
+  const col = sm === -1 ? '#8b90a8' : (moColors[sm] || '#8b90a8');
+  const lbl = sm === -1 ? 'ต่อเนื่อง/ระยะยาว' : (MONTHS_FULL[sm] || '-');
+  document.getElementById('dr-tags').innerHTML = `
+    <span class="tg" style="background:${col}22;color:${col};border-color:${col}44">📅 ${lbl}</span>
+    ${it.ug ? `<span class="tg tu">⚡ เร่งด่วน</span>` : ''}
+    ${it.dn ? `<span class="tg ta">✓ Done</span>` : ''}
+    ${it.result ? `<span class="tg ta">📊 ผลดำเนินงาน</span>` : ''}
+    ${it.review ? `<span class="tg ts">🔄 ผลทบทวน</span>` : ''}`;
+}
+function rDrImgs(it) { document.getElementById('dr-imgs').innerHTML = (it.imgs || []).map((s, i) => `<div class="ith2"><img src="${s}" onerror="this.style.display='none'"><div class="idl" onclick="rmImg(${i})">✕</div></div>`).join(''); }
+function rDrDocs(it) { document.getElementById('dr-docs').innerHTML = (it.docs || []).map((d, i) => `<div class="ai"><span>📄</span><span class="ai-n"><a href="${esc(d.url)}" target="_blank">${esc(d.name)}</a></span><span class="adl" onclick="rmDoc(${i})">✕</span></div>`).join(''); }
+
+function closeDr() {
+  document.getElementById('dov').classList.remove('sh');
+  document.getElementById('dr').classList.remove('sh');
+  document.getElementById('dr-own-drop').style.display = 'none';
+  DID = null;
+}
+// Swipe right on drawer → close
+(function(){
+  const dr=document.getElementById('dr');
+  let sx=0,sy=0;
+  dr.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  dr.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=Math.abs(e.changedTouches[0].clientY-sy);
+    if(dx>70&&dy<80)closeDr();
+  },{passive:true});
+})();
+
+function drs() {
+  if (DID === null) return;
+  const it = D.find(x => x.id == DID); if (!it) return;
+  // Auto-resize title
+  const tEl = document.getElementById('dr-title');
+  tEl.style.height = 'auto'; tEl.style.height = tEl.scrollHeight + 'px';
+  it.t = tEl.value;
+  it.sm = +document.getElementById('dr-sm').value;
+  it.own = DR_OWNERS_SEL.join(', ');
+  it.months = [...DR_MONTHS_SEL];
+  it.freq = document.getElementById('dr-freq').value;
+  it.how = document.getElementById('dr-how').value;
+  it.out = document.getElementById('dr-out').value;
+  it.wh = document.getElementById('dr-what').value;
+  it.adli = document.getElementById('dr-adli').value;
+  it.oth = document.getElementById('dr-oth').value;
+  it.intg = document.getElementById('dr-intg').value;
+  it.ans = document.getElementById('dr-ans').value;
+  it.nt = document.getElementById('dr-note').value;
+  it.result = document.getElementById('dr-result').value;
+  it.review = document.getElementById('dr-review').value;
+  it.pg = +document.getElementById('dr-prog').value;
+  it.dn = document.getElementById('dr-dn').checked;
+  it.ug = document.getElementById('dr-ug').checked;
+  rDrTags(it); svL(); schSync(); render();
+}
+function drDel() { if (!confirm('ยืนยันลบ?')) return; D = D.filter(x => x.id != DID); closeDr(); svL(); schSync(); render(); showT('if', 'ลบกิจกรรมแล้ว'); }
+
+// ── IMAGES / DOCS ──────────────────────────────────────────────────────────
+function upImg(e){const it=D.find(x=>x.id==DID);if(!it)return;if(!it.imgs)it.imgs=[];const fs=[...e.target.files];let c=0;fs.forEach(f=>{const r=new FileReader();r.onload=ev=>{it.imgs.push(ev.target.result);c++;if(c===fs.length){rDrImgs(it);drs();}};r.readAsDataURL(f);});e.target.value='';}
+function rmImg(i){const it=D.find(x=>x.id==DID);if(!it)return;it.imgs.splice(i,1);rDrImgs(it);drs();}
+function addDoc(){const it=D.find(x=>x.id==DID);if(!it)return;const n=document.getElementById('dn-i').value.trim(),u=document.getElementById('du-i').value.trim();if(!u){showT('er','กรุณาระบุ URL');return;}if(!it.docs)it.docs=[];it.docs.push({name:n||u,url:u});document.getElementById('dn-i').value='';document.getElementById('du-i').value='';rDrDocs(it);drs();showT('ok','เพิ่มเอกสารแล้ว');}
+function rmDoc(i){const it=D.find(x=>x.id==DID);if(!it)return;it.docs.splice(i,1);rDrDocs(it);drs();}
+
+// ── ADD ────────────────────────────────────────────────────────────────────
+function openAdd(){['a-t','a-o','a-fr','a-wh','a-ot','a-an'].forEach(id=>document.getElementById(id).value='');document.getElementById('a-sm').value=F.mo!=='all'?F.mo:'-1';document.getElementById('a-ug').checked=false;document.getElementById('a-dn').checked=false;document.getElementById('amo').style.display='flex';}
+function saveAdd(){const t=document.getElementById('a-t').value.trim();if(!t){showT('er','กรุณาระบุชื่อ');return;}D.push({id:NID++,sm:+document.getElementById('a-sm').value,t,own:document.getElementById('a-o').value.trim(),freq:document.getElementById('a-fr').value.trim(),how:'',out:'',wh:document.getElementById('a-wh').value.trim(),adli:'',oth:document.getElementById('a-ot').value.trim(),intg:'',ans:document.getElementById('a-an').value.trim(),ug:document.getElementById('a-ug').checked,dn:document.getElementById('a-dn').checked,nt:'',pg:0,imgs:[],docs:[],by:'manual',months:[]});document.getElementById('amo').style.display='none';svL();schSync();render();showT('ok','เพิ่มกิจกรรมใหม่แล้ว');}
+
+// ── OWNER SETTINGS ─────────────────────────────────────────────────────────
+function openOwnMo(){rOwList();document.getElementById('ows-mo').style.display='flex';}
+function rOwList(){document.getElementById('ows-list').innerHTML=OWNERS.map((o,i)=>`<div class="own-it"><span class="own-it-n">${esc(o)}</span><span class="own-del" onclick="rmOwner(${i})">✕</span></div>`).join('');}
+function addOwner(){const v=document.getElementById('ows-inp').value.trim();if(!v||OWNERS.includes(v)){showT('er',v?'มีชื่อนี้แล้ว':'กรุณาระบุชื่อ');return;}OWNERS.push(v);document.getElementById('ows-inp').value='';svOwners();rOwList();buildOwFlt();showT('ok','เพิ่ม '+v);}
+function rmOwner(i){const n=OWNERS[i];OWNERS.splice(i,1);if(F.ow===n)F.ow='all';svOwners();rOwList();buildOwFlt();render();}
+function autoOwners(){const s=new Set();D.forEach(it=>{if(!it.own)return;it.own.split(/[+,\/\|]/).forEach(p=>{const t=p.trim();if(t&&t.length>1&&t.length<30)s.add(t);});});let c=0;s.forEach(o=>{if(!OWNERS.includes(o)){OWNERS.push(o);c++;}});svOwners();rOwList();buildOwFlt();showT('ok','เพิ่ม '+c+' รายการ');}
+function svOwners(){localStorage.setItem(LS+'_ow',JSON.stringify(OWNERS));}
+
+// ── GAS SETUP ──────────────────────────────────────────────────────────────
+function openGasMo(){document.getElementById('gas-cur').value=GAS_URL;document.getElementById('gas-new').value='';document.getElementById('gas-st').className='gas-st';document.getElementById('gas-st').textContent='';document.getElementById('gas-mo').style.display='flex';}
+function saveGAS(){const v=document.getElementById('gas-new').value.trim();if(!v){showT('er','กรุณาระบุ URL');return;}GAS_URL=v;localStorage.setItem('gas_url',v);document.getElementById('gas-cur').value=v;document.getElementById('gas-mo').style.display='none';showT('ok','บันทึก URL แล้ว');}
+async function testGAS(){
+  const url=document.getElementById('gas-new').value.trim()||GAS_URL;
+  const st=document.getElementById('gas-st');st.className='gas-st';st.textContent='กำลังทดสอบ...';st.style.display='block';
+  try{const r=await fetch(url+'?t='+Date.now());const j=await r.json();if(j.ok){st.className='gas-st ok';st.textContent='✓ เชื่อมต่อสำเร็จ — Sheet มีข้อมูล '+j.count+' รายการ';}else{st.className='gas-st er';st.textContent='✗ ตอบกลับแล้วแต่ error: '+j.error;}}catch(e){st.className='gas-st er';st.textContent='✗ เชื่อมต่อไม่ได้: '+e.message;}
+}
+
+// ── SYNC / STORAGE ─────────────────────────────────────────────────────────
+// Save ONLY user-edited state — NOT the full DEF content
+// This prevents old saved data from overriding fresh DEF on next load
+function svL(){
+  const userEdits = D.map(x => ({
+    id: x.id,
+    dn: x.dn,
+    nt: x.nt || '',
+    result: x.result || '',
+    review: x.review || '',
+    pg: x.pg || 0,
+    months: x.months || [],
+    imgs: x.imgs || [],
+    docs: x.docs || [],
+    by: x.by,
+    ...(x.by === 'manual' ? {t:x.t, sm:x.sm, own:x.own, freq:x.freq, how:x.how, out:x.out, wh:x.wh, adli:x.adli, oth:x.oth, intg:x.intg, ans:x.ans, ug:x.ug} : {sm:x.sm})
+  }));
+  try { localStorage.setItem(LS, JSON.stringify(userEdits)); } catch(e) {}
+}
+function schSync(){clearTimeout(ST);ST=setTimeout(syncNow,3000);}
+async function syncNow(){
+  setSY('sy2','Sync...');
+  try{
+    await fetch(GAS_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'sync',items:D.map(x=>({...x,imgs:JSON.stringify(x.imgs||[]),docs:JSON.stringify(x.docs||[]),updatedAt:new Date().toISOString()}))}),
+      mode:'no-cors'});
+    svL();setSY('','Sync เสร็จ ('+D.length+')');showT('ok','Sync เสร็จ '+D.length+' รายการ');
+  }catch(e){setSY('er','Sync ล้มเหลว');showT('er','Sync ล้มเหลว');}
+}
+
+// ── RESET ──────────────────────────────────────────────────────────────────
+function resetDefault(){
+  if(!confirm('รีเซ็ตกลับ '+DEF.length+' กิจกรรม Default?\n(Done/Note/Progress ที่บันทึกไว้จะถูกเก็บไว้)'))return;
+  const old=D.slice();
+  D=DEF.map(x=>Object.assign({},x,{imgs:[],docs:[]}));
+  old.forEach(od=>{
+    const nd=D.find(d=>d.id==od.id);
+    if(nd){nd.dn=od.dn;nd.nt=od.nt;nd.pg=od.pg;nd.imgs=od.imgs||[];nd.docs=od.docs||[];}
+    else if(od.by==='manual')D.push(od);
+  });
+  NID=Math.max(...D.map(x=>+x.id||0),55)+1;
+  svL();schSync();render();showT('ok','รีเซ็ตแล้ว — '+D.length+' กิจกรรม');
+}
+
+// ── ACTIONS ────────────────────────────────────────────────────────────────
+function tgDn(id,e){e&&e.stopPropagation();const it=D.find(x=>x.id==id);if(!it)return;it.dn=!it.dn;if(it.dn)it.pg=100;if(DID==id){document.getElementById('dr-dn').checked=it.dn;rDrTags(it);}svL();schSync();render();showT(it.dn?'ok':'if',it.dn?'ทำเครื่องหมายเสร็จแล้ว':'ยกเลิกสถานะ');}
+function delI(id,e){e&&e.stopPropagation();if(!confirm('ยืนยันลบ?'))return;D=D.filter(x=>x.id!=id);svL();schSync();render();showT('if','ลบแล้ว');}
+function tph(id){const el=document.getElementById(id);if(el)el.classList.toggle('cls');}
+// ── PDF PREVIEW & PRINT ────────────────────────────────────────────────────
+function openPdfMo() {
+  document.getElementById('pdf-filter').value = 'current_filter';
+  renderPdfPreview();
+  document.getElementById('pdf-mo').style.display = 'flex';
+}
+
+function getPdfItems() {
+  const mode = document.getElementById('pdf-filter').value;
+  if (mode === 'selected') return getSelItems();
+  if (mode === 'current_filter') {
+    const q = (document.getElementById('qi').value || '').toLowerCase().trim();
+    return D.filter(it => {
+      if (F.st === 'todo' && it.dn) return false;
+      if (F.st === 'done' && !it.dn) return false;
+      if (F.st === 'urgent' && (!it.ug || it.dn)) return false;
+      if (F.ph !== 'all' && it.ph !== F.ph) return false;
+      if (F.s2 !== 'all' && !(it.wh||'').includes(F.s2)) return false;
+      if (F.mv !== 'all' && !(it.oth||'').includes('หมวด '+F.mv)) return false;
+      if (F.ow !== 'all' && !(it.own||'').includes(F.ow)) return false;
+      if (F.mo !== 'all' && !(it.months||[]).includes(+F.mo)) return false;
+      if (q && !it.t.toLowerCase().includes(q)) return false;
+      return true;
+    });
+  }
+  if (mode === 'done') return D.filter(x => x.dn);
+  if (mode === 'todo') return D.filter(x => !x.dn);
+  if (mode === 'urgent') return D.filter(x => x.ug && !x.dn);
+  if (mode === 'has_result') return D.filter(x => x.result);
+  if (mode === 'has_review') return D.filter(x => x.review);
+  return D;
+}
+
+function buildPdfHtml(items) {
+  const grouped = {};
+  PH.forEach(p => grouped[p.id] = []);
+  items.forEach(it => { if (!grouped[it.ph]) grouped[it.ph] = []; grouped[it.ph].push(it); });
+  let html = `<div style="font-family:sans-serif">
+    <div style="text-align:center;margin-bottom:20px;border-bottom:2px solid #333;padding-bottom:12px">
+      <h2 style="font-size:16px;margin:0">EdPEx หมวด 2 — Checklist กลยุทธ์</h2>
+      <p style="font-size:11px;color:#666;margin:4px 0">คณะแพทยศาสตร์ มหาวิทยาลัยพะเยา | พิมพ์: ${new Date().toLocaleDateString('th-TH')}</p>
+      <p style="font-size:11px;color:#333;margin:2px 0">รวม ${items.length} กิจกรรม | ทำแล้ว ${items.filter(x=>x.dn).length} | ค้างอยู่ ${items.filter(x=>!x.dn).length}</p>
+    </div>`;
+  PH.forEach(ph => {
+    const gi = grouped[ph.id] || []; if (!gi.length) return;
+    html += `<div style="margin-bottom:20px">
+      <div style="background:#f0f0f0;padding:6px 10px;border-left:4px solid ${ph.c};margin-bottom:8px;border-radius:0 4px 4px 0">
+        <strong style="font-size:12px">${ph.t}</strong>
+        <span style="font-size:10px;color:#666;margin-left:8px">${gi.length} รายการ | ${Math.round(gi.filter(x=>x.dn).length/gi.length*100)}%</span>
+      </div>`;
+    gi.forEach((it, idx) => {
+      const sc = it.dn ? '#22c55e' : it.ug ? '#ef4444' : '#6c63ff';
+      const st = it.dn ? '✓ เสร็จแล้ว' : it.ug ? '⚡ เร่งด่วน' : '○ ดำเนินการ';
+      const mos = (it.months||[]).length ? `📅 ${(it.months||[]).sort((a,b)=>a-b).map(i=>MONTHS_FULL[i]).join(', ')}` : '';
+      html += `<div style="border:1px solid #ddd;border-radius:6px;padding:10px 12px;margin-bottom:8px;page-break-inside:avoid">
+        <div style="display:flex;align-items:flex-start;gap:8px;margin-bottom:6px">
+          <span style="font-size:10px;background:${sc}22;color:${sc};border:1px solid ${sc}44;padding:2px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0">${st}</span>
+          <strong style="font-size:11px;line-height:1.4">${idx+1}. ${esc(it.t)}</strong>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:10px;color:#444;margin-bottom:6px">
+          ${it.own?`<div>👤 <b>ผู้รับผิดชอบ:</b> ${esc(it.own)}</div>`:''}
+          ${mos?`<div>${esc(mos)}</div>`:''}
+          ${it.freq?`<div>🔄 <b>ความถี่:</b> ${esc(it.freq)}</div>`:''}
+          ${it.wh?`<div>📌 <b>EdPEx:</b> ${esc(it.wh)} (${esc(it.adli||'')})</div>`:''}
+          ${it.pg>0?`<div>📊 <b>คืบหน้า:</b> ${it.pg}%</div>`:''}
+        </div>
+        ${it.how?`<div style="font-size:10px;margin-bottom:5px"><b>วิธีดำเนินการ:</b><br><span style="color:#444;white-space:pre-line">${esc(it.how)}</span></div>`:''}
+        ${it.out?`<div style="font-size:10px;margin-bottom:5px;background:#f8f8f8;padding:4px 7px;border-radius:3px"><b>Expected Output:</b> ${esc(it.out)}</div>`:''}
+        ${it.nt?`<div style="font-size:10px;margin-bottom:5px;border-left:3px solid #6c63ff;padding-left:6px"><b>บันทึกคืบหน้า:</b><br>${esc(it.nt)}</div>`:''}
+        ${it.result?`<div style="font-size:10px;margin-bottom:5px;border-left:3px solid #22c55e;padding-left:6px"><b>ผลการดำเนินงาน:</b><br>${esc(it.result)}</div>`:''}
+        ${it.review?`<div style="font-size:10px;border-left:3px solid #a855f7;padding-left:6px"><b>ผลการทบทวน:</b><br>${esc(it.review)}</div>`:''}
+        ${(it.docs||[]).length?`<div style="font-size:10px;margin-top:5px">📎 ${(it.docs||[]).map(d=>`<a href="${esc(d.url)}">${esc(d.name)}</a>`).join(', ')}</div>`:''}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  return html + `</div>`;
+}
+
+function renderPdfPreview() {
+  const items = getPdfItems();
+  document.getElementById('pdf-preview-body').innerHTML = buildPdfHtml(items);
+}
+
+function doPrintNow() {
+  const body = document.getElementById('pdf-preview-body').innerHTML;
+  printHtml(body);
+}
+
+function printItems(items) {
+  printHtml(buildPdfHtml(items));
+}
+
+function printHtml(body) {
+  const w = window.open('', '_blank');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>EdPEx หมวด 2</title>
+    <style>body{font-family:'Sarabun','Noto Sans Thai',sans-serif;background:#fff;color:#111;font-size:11px;padding:20px;max-width:900px;margin:0 auto}@media print{body{padding:8px}@page{margin:15mm}}
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE — iPad & Mobile
+   ═══════════════════════════════════════════════════════ */
+
+/* Hamburger button (hidden on desktop) */
+.ham{display:none;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--rs);border:1px solid var(--bd2);background:var(--bg3);color:var(--tx);cursor:pointer;flex-shrink:0;font-size:16px}
+
+/* Sidebar overlay (mobile) */
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:39}
+.sb-overlay.sh{display:block}
+
+/* FAB — เพิ่มกิจกรรม (mobile) */
+.fab{display:none;position:fixed;bottom:76px;right:16px;width:52px;height:52px;border-radius:50%;background:var(--ac);color:#fff;border:none;font-size:24px;cursor:pointer;z-index:35;box-shadow:0 4px 16px rgba(108,99,255,.5);align-items:center;justify-content:center}
+
+/* Bottom nav (mobile) */
+.bnav{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg2);border-top:1px solid var(--bd);z-index:34;flex-direction:row;height:60px}
+.bnav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:none;background:none;color:var(--tx3);cursor:pointer;font-size:8px;font-family:inherit;padding:6px 2px;transition:color .15s}
+.bnav-btn.on{color:var(--ac)}
+.bnav-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Make items more touch-friendly on mobile */
+@media (max-width: 900px) {
+  /* Layout shift: sidebar becomes overlay drawer */
+  .app{grid-template-columns:1fr;position:relative}
+  .sb{
+    position:fixed;top:0;left:0;bottom:0;width:290px;z-index:40;
+    transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);
+    box-shadow:4px 0 20px rgba(0,0,0,.4)
+  }
+  .sb.open{transform:translateX(0)}
+  .ham{display:flex}
+  .fab{display:flex}
+  .bnav{display:flex}
+
+  /* Toolbar adjustments */
+  .tb{padding:8px 12px;gap:6px}
+  .tb-t{font-size:12px}
+  .sy{display:none}
+  /* Hide desktop-only buttons on mobile, keep key ones */
+  .tb .btn.hide-mob{display:none}
+
+  /* Content padding from bottom nav */
+  .ct{padding-bottom:72px}
+
+  /* Sel-bar above bottom nav */
+  .sel-bar{left:0;bottom:60px}
+
+  /* Drawer full-width on mobile */
+  .dr{width:100vw;border-left:none}
+
+  /* Stats grid: 2 cols on small */
+  .sr{grid-template-columns:repeat(2,1fr)}
+
+  /* Items: bigger tap targets */
+  .it{padding:10px 12px}
+  .ck{width:20px;height:20px;border-radius:5px}
+  .ck.on::after{width:5px;height:10px}
+  .itt{font-size:13px}
+  .ias{opacity:1} /* always show action icons on touch */
+  .ia{width:28px;height:28px;font-size:13px}
+
+  /* Group headers bigger */
+  .ph{padding:10px 12px}
+  .ph-t{font-size:12px}
+
+  /* Search full width */
+  .si input{width:140px}
+
+  /* Toast above bottom nav */
+  .tos{bottom:70px;right:12px;left:12px;max-width:none}
+}
+
+@media (max-width: 520px) {
+  .si input{width:110px}
+  .tb-t{display:none}
+  .sr{grid-template-columns:repeat(2,1fr)}
+  .drg{grid-template-columns:1fr}
+  .drf.full{grid-column:1}
+  /* Drawer header bigger */
+  .drt{font-size:15px}
+  /* Checkboxes even bigger */
+  .ck{width:22px;height:22px}
+}
+
+/* iPad landscape (769–1024) — show sidebar but narrower, keep toolbar */
+@media (min-width:769px) and (max-width:1024px){
+  .app{grid-template-columns:240px 1fr}
+  .dr{width:520px}
+  .sr{grid-template-columns:repeat(4,1fr)}
+  .it{padding:9px 11px}
+  .ck{width:18px;height:18px}
+}
+
+
+/* Safe area (iPhone notch / home indicator) */
+@supports (padding-bottom: env(safe-area-inset-bottom)){
+  .bnav{padding-bottom:env(safe-area-inset-bottom)}
+  .fab{bottom:calc(76px + env(safe-area-inset-bottom))}
+}
+
+
+@media(max-width:900px){#sb-close-btn{display:block!important}}
+
+</style>
+    </head><body>${body}
+<!-- FAB -->
+<button class="fab" id="fab" onclick="openAdd()" title="เพิ่มกิจกรรม">＋</button>
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="bnav-btn" id="bn-filter" onclick="toggleSb()">
+    <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+    Filter
+  </button>
+  <button class="bnav-btn" id="bn-all" onclick="sf('st','all');closeSb()">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+    ทั้งหมด
+  </button>
+  <button class="bnav-btn" id="bn-todo" onclick="sf('st','todo');closeSb()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ค้างอยู่
+  </button>
+  <button class="bnav-btn" id="bn-urgent" onclick="sf('st','urgent');closeSb()">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    เร่งด่วน
+  </button>
+  <button class="bnav-btn" id="bn-sync" onclick="syncNow()">
+    <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    Sync
+  </button>
+</nav>
+
+</body></html>`);
+  w.document.close();
+  setTimeout(() => { w.focus(); w.print(); }, 500);
+}
+function setSY(cls,lb){document.getElementById('sdot').className='sd'+(cls?' '+cls:'');document.getElementById('slb').textContent=lb;}
+let _tt;
+function showT(tp,msg){const t=document.getElementById('tos'),ic={ok:'✓',er:'✕',if:'ℹ'};t.className='tos '+tp;document.getElementById('ti').textContent=ic[tp]||'✓';document.getElementById('tm').textContent=msg;t.classList.add('sh');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('sh'),3000);}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDr();['amo','ows-mo','gas-mo','pdf-mo'].forEach(id=>document.getElementById(id).style.display='none');}if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('qi').focus();}});
+document.addEventListener('click',e=>{
+  const drop=document.getElementById('dr-own-drop');
+  if(drop&&drop.style.display!=='none'){
+    const drOwn=document.getElementById('dr-own-tags');
+    if(!drop.contains(e.target)&&!drOwn.contains(e.target)) drop.style.display='none';
+  }
+});
+
+// ── START: buildUI then render immediately ─────────────────────────────────
+buildUI();
+render();
+setSY('','DEF โหลดแล้ว ('+D.length+' รายการ)');
+
+// ── Background Sheet load (NEVER wipes D — only merges user state) ──────────
+(async function bgLoad(){
+  // Short timeout so it doesn't hang forever
+  const ctrl = new AbortController();
+  const tid = setTimeout(() => ctrl.abort(), 8000);
+  try{
+    setSY('sy2','โหลด Sheet...');
+    const r = await fetch(GAS_URL + '?t=' + Date.now(), {signal: ctrl.signal});
+    clearTimeout(tid);
+    const j = await r.json();
+    if (j.ok && j.items && j.items.length > 0) {
+      // ONLY restore user state (dn/nt/pg/imgs/docs) from Sheet
+      // NEVER replace D with Sheet data — Sheet may be outdated
+      const sheetMap = {};
+      j.items.forEach(si => { if(si.id) sheetMap[String(si.id)] = si; });
+      D.forEach(it => {
+        const si = sheetMap[String(it.id)];
+        if (si) {
+          if (si.dn === true || si.dn === 'true') it.dn = true;
+          if (si.nt) it.nt = si.nt;
+          if (+si.pg > 0) it.pg = +si.pg;
+          if (si.sm !== undefined && si.sm !== null) it.sm = +si.sm;
+        }
+      });
+      // Add manual items from Sheet not in D
+      j.items.forEach(si => {
+        if ((si.by === 'manual') && !D.find(d => d.id == si.id)) {
+          D.push(Object.assign({imgs:[],docs:[]}, si, {
+            ug: si.ug === true || si.ug === 'true',
+            dn: si.dn === true || si.dn === 'true',
+            pg: +si.pg || 0
+          }));
+        }
+      });
+      NID = Math.max(...D.map(x => +x.id||0), 55) + 1;
+      setSY('', 'Sheet (' + j.count + ') + DEF (' + D.length + ')');
+      svL(); render();
+    } else {
+      setSY('', 'DEF (' + D.length + ' รายการ)');
+    }
+  } catch(e) {
+    clearTimeout(tid);
+    setSY('er', 'Sheet ไม่ตอบสนอง — ใช้ DEF (' + D.length + ')');
+  }
+})();
+
+function tryP(s){try{return Array.isArray(s)?s:JSON.parse(s||'[]');}catch(e){return[];}}
+
+// ── MOBILE SIDEBAR ─────────────────────────────────────────────────────────
+function toggleSb(){
+  const sb=document.getElementById('sb');
+  const ov=document.getElementById('sb-ov');
+  const isOpen=sb.classList.contains('open');
+  if(isOpen){closeSb();}else{sb.classList.add('open');ov.classList.add('sh');document.getElementById('bn-filter').classList.add('on');}
+}
+function closeSb(){
+  document.getElementById('sb').classList.remove('open');
+  document.getElementById('sb-ov').classList.remove('sh');
+  document.getElementById('bn-filter').classList.remove('on');
+}
+
+// ── BOTTOM NAV ACTIVE STATE ─────────────────────────────────────────────────
+function updateBnav(){
+  const s=F.st;
+  ['bn-all','bn-todo','bn-urgent'].forEach(id=>document.getElementById(id)&&document.getElementById(id).classList.remove('on'));
+  if(s==='all')document.getElementById('bn-all').classList.add('on');
+  else if(s==='todo')document.getElementById('bn-todo').classList.add('on');
+  else if(s==='urgent')document.getElementById('bn-urgent').classList.add('on');
+}
+
+// sf() already updated in original to call updateBnav()
+
+// ── SWIPE TO CLOSE SIDEBAR (touch) ──────────────────────────────────────────
+(function(){
+  let sx=0,sy=0;
+  document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-sx;
+    const dy=Math.abs(e.changedTouches[0].clientY-sy);
+    const sb=document.getElementById('sb');
+    // Swipe left on open sidebar → close
+    if(sb.classList.contains('open')&&dx<-50&&dy<60){closeSb();}
+    // Swipe right from left edge → open
+    if(!sb.classList.contains('open')&&sx<30&&dx>50&&dy<60){toggleSb();}
+  },{passive:true});
+})();
+
+</script>
+
+<!-- FAB -->
+<button class="fab" id="fab" onclick="openAdd()" title="เพิ่มกิจกรรม">＋</button>
+
+<!-- Bottom Nav -->
+<nav class="bnav" id="bnav">
+  <button class="bnav-btn" id="bn-filter" onclick="toggleSb()">
+    <svg viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+    Filter
+  </button>
+  <button class="bnav-btn" id="bn-all" onclick="sf('st','all');closeSb()">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 12l2 2 4-4"/></svg>
+    ทั้งหมด
+  </button>
+  <button class="bnav-btn" id="bn-todo" onclick="sf('st','todo');closeSb()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    ค้างอยู่
+  </button>
+  <button class="bnav-btn" id="bn-urgent" onclick="sf('st','urgent');closeSb()">
+    <svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+    เร่งด่วน
+  </button>
+  <button class="bnav-btn" id="bn-sync" onclick="syncNow()">
+    <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+    Sync
+  </button>
+</nav>
+
+</body>
+</html>
